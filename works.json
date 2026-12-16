@@ -28,7 +28,8 @@
     "음악",
     "스토리보드",
     "웹",
-    "쇼핑몰"
+    "쇼핑몰",
+    "업무 자동화"
   ],
   "works": [
     {
@@ -198,6 +199,62 @@
       "status": "기획 중",
       "thumb": "",
       "links": []
+    },
+    {
+      "category": "업무 자동화",
+      "title": "주문·입고 자동 기록 · 쇼핑몰 운영판",
+      "desc": "쿠팡·네이버 주문을 공식 API로 확인해 매출장부에 적고, 발송한 만큼 생선·박스·아이스팩 재고를 차감. 생선이 들어오면 재고와 원가를 계산. 1인 운영의 장부 일을 말 한마디로 처리",
+      "tools": [
+        "Claude",
+        "Claude Code"
+      ],
+      "thumb": "files/thumb/auto-orders.svg",
+      "links": []
+    },
+    {
+      "category": "업무 자동화",
+      "title": "SNS 콘텐츠 한 번에 만들기",
+      "desc": "사진과 주제 한 줄로 인스타 캡션·네이버 쇼핑스토리·쇼츠 대본과 채널별 크기 이미지를 한 번에. 원산지·가격 표기 규칙과 AI 이미지 표시를 자동으로 지키게 설계",
+      "tools": [
+        "Claude"
+      ],
+      "thumb": "files/thumb/auto-content.svg",
+      "links": []
+    },
+    {
+      "category": "업무 자동화",
+      "title": "경쟁사 가격 추적",
+      "desc": "경쟁 상품의 순위·100g당 단가·리뷰 수를 캡처로 읽어 기록하고, 지난 회차보다 변한 것과 가격 역전만 골라 보고. 쿠팡의 AI 자동 접속 금지 규칙을 지키도록 캡처 방식으로 바꿈",
+      "tools": [
+        "Claude"
+      ],
+      "thumb": "files/thumb/auto-competitor.svg",
+      "links": []
+    },
+    {
+      "category": "업무 자동화",
+      "title": "매일 아침 업무 브리핑",
+      "desc": "평일 아침마다 예약 실행되어 오늘 할 일·이번 달 매출·마감 일정을 정리하고, 온라인 판로·콘텐츠 분야 지원사업 신규 공고를 찾아 알려줌",
+      "tools": [
+        "Claude 예약 작업"
+      ],
+      "thumb": "files/thumb/auto-brief.svg",
+      "links": []
+    },
+    {
+      "category": "업무 자동화",
+      "title": "자사몰 검색 노출 개선",
+      "desc": "카페24 자사몰의 상품 제목·설명·태그를 검색에 맞게 손보고, 자주 묻는 질문 글을 정리해 올린 뒤 실제 사이트에 반영됐는지 점검",
+      "tools": [
+        "Claude Code"
+      ],
+      "thumb": "files/thumb/auto-seo.svg",
+      "links": [
+        {
+          "label": "쇼핑몰 보기",
+          "url": "https://unclefish.co.kr"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1c30"/><stop offset="1" stop-color="#081320"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4fd1c5"/></marker></defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<text x="20" y="52" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="25" font-weight="800" fill="#f2f3f5">주문·입고 자동 기록</text>
+<rect x="20" y="112" width="136" height="158" rx="16" fill="#16212c" stroke="#2a3a4a" stroke-width="1.5"/>
+<text x="88" y="172" text-anchor="middle" font-size="40">🛒</text>
+<text x="88" y="216" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="17" font-weight="700" fill="#f2f3f5">주문 확인</text>
+<text x="88" y="242" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="12" fill="#a9b0b8">공식 API</text>
+<line x1="159" y1="191.0" x2="172" y2="191.0" stroke="#4fd1c5" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="175" y="112" width="136" height="158" rx="16" fill="#16212c" stroke="#2a3a4a" stroke-width="1.5"/>
+<text x="243" y="172" text-anchor="middle" font-size="40">📒</text>
+<text x="243" y="216" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="17" font-weight="700" fill="#f2f3f5">매출장부</text>
+<text x="243" y="242" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="12" fill="#a9b0b8">주문일 기준</text>
+<line x1="314" y1="191.0" x2="326" y2="191.0" stroke="#4fd1c5" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="329" y="112" width="136" height="158" rx="16" fill="#16212c" stroke="#2a3a4a" stroke-width="1.5"/>
+<text x="397" y="172" text-anchor="middle" font-size="40">📦</text>
+<text x="397" y="216" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="17" font-weight="700" fill="#f2f3f5">재고 차감</text>
+<text x="397" y="242" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="12" fill="#a9b0b8">생선·박스·아이스팩</text>
+<line x1="468" y1="191.0" x2="481" y2="191.0" stroke="#4fd1c5" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="484" y="112" width="136" height="158" rx="16" fill="#123049" stroke="#4fd1c5" stroke-width="1.5"/>
+<text x="552" y="172" text-anchor="middle" font-size="40">✅</text>
+<text x="552" y="216" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="17" font-weight="700" fill="#f2f3f5">현황 보고</text>
+<text x="552" y="242" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="12" fill="#a9b0b8">재고 경고·미발송</text>
+<text x="20" y="330" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="15" fill="#4fd1c5">말 한마디로 장부·재고가 맞춰지는 운영판</text></svg>

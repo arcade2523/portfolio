@@ -109,7 +109,7 @@ function card(w) {
   const vid = youtubeId(w.youtube);
   if (vid) links.unshift({ label: "유튜브에서 보기", url: w.youtube });
 
-  const hasContent = vid || w.video || w.pages || w.audio || links.length || w.status;
+  const hasContent = w.thumb || vid || w.video || w.pages || w.audio || links.length || w.status;
 
   return el("article", { class: "card" }, [
     media(w),

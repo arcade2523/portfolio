@@ -43,13 +43,16 @@ function renderProfile(p) {
 
 // 세로 영상을 크게 보여주는 팝업
 function openPlayer(w) {
-  const video = el("video", { src: w.video, controls: "", autoplay: "", playsinline: "" });
+  // 영상이면 플레이어, 긴 이미지(상세페이지)면 세로로 스크롤해서 보는 창
+  const video = w.video
+    ? el("video", { src: w.video, controls: "", autoplay: "", playsinline: "" })
+    : el("div", { class: "lb-pages", tabindex: "0" }, w.pages.map((src) => el("img", { src, alt: "", loading: "lazy" })));
   const close = el("button", { class: "lb-close", "aria-label": "닫기", text: "✕" });
   const box = el("div", { class: "lightbox", role: "dialog", "aria-label": w.title }, [
     el("div", { class: "lb-inner" }, [video, el("p", { class: "lb-title", text: w.title })]),
     close,
   ]);
-  const shut = () => { video.pause(); box.remove(); document.body.style.overflow = ""; removeEventListener("keydown", onKey); };
+  const shut = () => { if (video.pause) video.pause(); box.remove(); document.body.style.overflow = ""; removeEventListener("keydown", onKey); };
   const onKey = (e) => { if (e.key === "Escape") shut(); };
   close.addEventListener("click", shut);
   box.addEventListener("click", (e) => { if (e.target === box) shut(); });
@@ -70,6 +73,13 @@ function media(w) {
     box.append(el("img", { src: thumb, alt: w.title, loading: "lazy" }));
   } else box.append(el("div", { class: "placeholder", text: w.status || "썸네일 준비 중" }));
   if (w.status) box.append(el("span", { class: "badge", text: w.status }));
+
+  // 긴 이미지(상세페이지): 누르면 전체를 스크롤해서 보는 팝업
+  if (w.pages) {
+    const btn = el("button", { class: "view-all", "aria-label": `${w.title} 전체 보기` }, el("span", { text: "전체 보기 ↗" }));
+    btn.addEventListener("click", () => openPlayer(w));
+    box.append(btn);
+  }
 
   // 사이트에 올린 영상 파일: 누르면 팝업으로 크게 재생
   if (w.video) {
@@ -99,7 +109,7 @@ function card(w) {
   const vid = youtubeId(w.youtube);
   if (vid) links.unshift({ label: "유튜브에서 보기", url: w.youtube });
 
-  const hasContent = vid || w.video || w.audio || links.length || w.status;
+  const hasContent = vid || w.video || w.pages || w.audio || links.length || w.status;
 
   return el("article", { class: "card" }, [
     media(w),

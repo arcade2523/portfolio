@@ -1,0 +1,120 @@
+// works.json을 읽어서 자기소개와 작업물 카드를 화면에 그립니다.
+// 작업물을 추가할 때는 이 파일이 아니라 works.json만 고치면 됩니다.
+
+const $ = (id) => document.getElementById(id);
+
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") node.textContent = v;
+    else node.setAttribute(k, v);
+  }
+  for (const c of [].concat(children)) if (c) node.append(c);
+  return node;
+}
+
+// 유튜브 주소(watch, shorts, youtu.be 모두)에서 영상 ID만 꺼냄
+function youtubeId(url) {
+  if (!url) return "";
+  const m = url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+  return m ? m[1] : "";
+}
+
+function renderProfile(p) {
+  document.title = `${p.name} · AI 작업물 포트폴리오`;
+  $("name").textContent = p.name;
+  $("tagline").textContent = p.tagline;
+  $("intro").textContent = p.intro;
+  $("footer-name").textContent = p.name;
+  $("year").textContent = new Date().getFullYear();
+  if (p.photo) $("photo").style.backgroundImage = `url("${p.photo}")`;
+  else { $("photo").textContent = p.name.slice(0, 1); $("photo").classList.add("initial"); }
+
+  for (const c of p.contacts) {
+    $("contacts").append(
+      c.url
+        ? el("a", c.url.startsWith("http")
+            ? { href: c.url, target: "_blank", rel: "noopener", text: c.label }
+            : { href: c.url, text: c.label })   // 메일·전화는 같은 창에서 앱으로 연결
+        : el("span", { text: `${c.label} (준비 중)` })
+    );
+  }
+}
+
+function media(w) {
+  const box = el("div", { class: "media" });
+  const vid = youtubeId(w.youtube);
+  const thumb = w.thumb || (vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : "");
+
+  if (thumb) box.append(el("img", { src: thumb, alt: w.title, loading: "lazy" }));
+  else box.append(el("div", { class: "placeholder", text: "썸네일 준비 중" }));
+
+  // 유튜브: 누르면 그 자리에서 재생
+  if (vid) {
+    const btn = el("button", { class: "play", "aria-label": `${w.title} 재생` });
+    btn.addEventListener("click", () => {
+      box.replaceChildren(el("iframe", {
+        src: `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1`,
+        allow: "autoplay; encrypted-media; picture-in-picture",
+        allowfullscreen: "",
+        title: w.title,
+      }));
+    });
+    box.append(btn);
+  }
+  return box;
+}
+
+function card(w) {
+  const links = (w.links || []).filter((l) => l.url);
+  const vid = youtubeId(w.youtube);
+  if (vid) links.unshift({ label: "유튜브에서 보기", url: w.youtube });
+
+  const hasContent = vid || w.audio || links.length;
+
+  return el("article", { class: "card" }, [
+    media(w),
+    el("div", { class: "body" }, [
+      el("span", { class: "cat", text: w.category }),
+      el("h2", { text: w.title }),
+      el("p", { class: "desc", text: w.desc }),
+      w.tools?.length
+        ? el("ul", { class: "tools", "aria-label": "사용한 AI 도구" },
+            w.tools.map((t) => el("li", { text: t })))
+        : null,
+      w.audio ? el("audio", { controls: "", preload: "none", src: w.audio }) : null,
+      links.length
+        ? el("div", { class: "links" },
+            links.map((l) => el("a", { href: l.url, target: "_blank", rel: "noopener", text: l.label })))
+        : null,
+      hasContent ? null : el("p", { class: "soon", text: "작업물 준비 중" }),
+    ]),
+  ]);
+}
+
+function renderWorks(data) {
+  const tabs = ["전체", ...data.categories];
+  let current = "전체";
+
+  const draw = () => {
+    const list = current === "전체" ? data.works : data.works.filter((w) => w.category === current);
+    $("grid").replaceChildren(...list.map(card));
+    $("count").textContent = `작업물 ${list.length}개`;
+    for (const b of $("tabs").children) b.setAttribute("aria-selected", b.dataset.cat === current);
+  };
+
+  for (const t of tabs) {
+    const b = el("button", { class: "tab", role: "tab", "data-cat": t, text: t });
+    b.addEventListener("click", () => { current = t; draw(); });
+    $("tabs").append(b);
+  }
+  draw();
+}
+
+fetch("works.json", { cache: "no-cache" })
+  .then((r) => r.json())
+  .then((data) => { renderProfile(data.profile); renderWorks(data); })
+  .catch((e) => {
+    $("grid").textContent = "works.json을 읽지 못했습니다. 쉼표나 따옴표가 빠졌는지 확인해 주세요.";
+    console.error(e);
+  });

@@ -1,0 +1,95 @@
+{
+  "profile": {
+    "name": "김지한",
+    "tagline": "제주에서 일하는 1인 AI 크리에이터",
+    "intro": "제주에서 수산물 쇼핑몰 '큰아빠네생선가게'를 운영하고, 리니지2M 유튜브 채널 '오락실'을 만듭니다. 영상·음악·스토리보드·웹·쇼핑몰 콘텐츠를 AI 도구로 직접 기획하고 제작합니다.",
+    "photo": "",
+    "contacts": [
+      { "label": "✉ tobebetter32@gmail.com", "url": "mailto:tobebetter32@gmail.com" },
+      { "label": "☎ 010-9561-9590", "url": "tel:010-9561-9590" },
+      { "label": "유튜브 '오락실'", "url": "https://www.youtube.com/channel/UCDfaOyaSG0VrCfqWd6YVeUQ" },
+      { "label": "큰아빠네생선가게", "url": "https://unclefish.co.kr" }
+    ]
+  },
+
+  "categories": ["영상", "음악", "스토리보드", "웹", "쇼핑몰"],
+
+  "works": [
+    {
+      "category": "영상",
+      "title": "공모전 출품 쇼츠 (제목 자리)",
+      "desc": "한 줄 설명 자리",
+      "tools": ["Higgsfield", "ElevenLabs"],
+      "thumb": "",
+      "youtube": "",
+      "links": []
+    },
+    {
+      "category": "영상",
+      "title": "당근마켓 AI교육 영상 (제목 자리)",
+      "desc": "한 줄 설명 자리",
+      "tools": [],
+      "thumb": "",
+      "youtube": "",
+      "links": []
+    },
+    {
+      "category": "음악",
+      "title": "영등할망 혼저 옵서",
+      "desc": "제주 영등할망 설화를 제주어 가사로 만든 곡 (제주어 AI 음악 경진대회 출품)",
+      "tools": ["Suno"],
+      "thumb": "",
+      "audio": "",
+      "links": []
+    },
+    {
+      "category": "음악",
+      "title": "오백장군 설화 곡 (제목 자리)",
+      "desc": "제주 오백장군 설화를 제주어 가사로 만든 곡",
+      "tools": ["Suno"],
+      "thumb": "",
+      "audio": "",
+      "links": []
+    },
+    {
+      "category": "스토리보드",
+      "title": "리니지2M 세계관 스토리보드 (제목 자리)",
+      "desc": "한 줄 설명 자리",
+      "tools": ["Claude", "Higgsfield"],
+      "thumb": "",
+      "links": []
+    },
+    {
+      "category": "스토리보드",
+      "title": "쇼츠 콘티 (제목 자리)",
+      "desc": "실사 연출 → 주인공 클로즈업 → 인게임 장면으로 이어지는 쇼츠 콘티",
+      "tools": ["Claude"],
+      "thumb": "",
+      "links": []
+    },
+    {
+      "category": "웹",
+      "title": "l2m.kr · 리니지2M 공략 위키",
+      "desc": "아이템·연금술·사냥터 정보를 정리한 공략 사이트를 AI와 함께 만들고 운영",
+      "tools": ["Claude Code"],
+      "thumb": "",
+      "links": [{ "label": "사이트 열기", "url": "https://l2m.kr" }]
+    },
+    {
+      "category": "쇼핑몰",
+      "title": "큰아빠네생선가게 상세페이지 (제목 자리)",
+      "desc": "한 줄 설명 자리",
+      "tools": [],
+      "thumb": "",
+      "links": [{ "label": "쇼핑몰 보기", "url": "https://unclefish.co.kr" }]
+    },
+    {
+      "category": "쇼핑몰",
+      "title": "큰아빠네생선가게 SNS 이미지 (제목 자리)",
+      "desc": "한 줄 설명 자리",
+      "tools": [],
+      "thumb": "",
+      "links": []
+    }
+  ]
+}

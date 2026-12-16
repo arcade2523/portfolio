@@ -3,6 +3,7 @@
 // - 아래로 스크롤하면 카메라가 수면으로 내려가며 화면이 어두워집니다.
 // - three.js를 못 불러오거나 WebGL이 안 되는 기기에서는 CSS로 그린 정지 화면이 그대로 보입니다.
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
+import { addJeju } from "./jeju.js?v=6";
 
 const hero = document.querySelector(".hero");
 const stage = document.querySelector(".stage");
@@ -40,10 +41,10 @@ function start() {
     uTime: { value: 0 },
     uRipples: { value: ripples },
     uCam: { value: new THREE.Vector3() },
-    uDeep: { value: new THREE.Color("#04090d") },
-    uShallow: { value: new THREE.Color("#0c2430") },
-    uSky: { value: new THREE.Color("#1d3542") },
-    uFog: { value: new THREE.Color("#121c23") },
+    uDeep: { value: new THREE.Color("#06121d") },
+    uShallow: { value: new THREE.Color("#123049") },
+    uSky: { value: new THREE.Color("#2c4c66") },
+    uFog: { value: new THREE.Color("#213a52") },
     uMoon: { value: new THREE.Vector3(0, 0.16, -1).normalize() },
   };
 
@@ -126,6 +127,33 @@ function start() {
   const sea = new THREE.Mesh(geo, mat);
   scene.add(sea);
 
+  // 하늘: 카메라를 감싸는 큰 공 안쪽에 그린 그라데이션 (수평선은 밝은 푸른빛, 위로 갈수록 깊은 남색, 달 주변은 은은하게)
+  const sky = new THREE.Mesh(
+    new THREE.SphereGeometry(350, 32, 16),
+    new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false,
+      uniforms: { uMoon: uniforms.uMoon },
+      vertexShader: /* glsl */ `
+        varying vec3 vDir;
+        void main() { vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform vec3 uMoon; varying vec3 vDir;
+        void main() {
+          vec3 d = normalize(vDir);
+          vec3 horizon = vec3(0.165, 0.275, 0.376), mid = vec3(0.055, 0.133, 0.212), zenith = vec3(0.02, 0.043, 0.086);
+          vec3 col = mix(horizon, mid, smoothstep(0.0, 0.16, d.y));
+          col = mix(col, zenith, smoothstep(0.16, 0.75, d.y));
+          float m = max(dot(d, uMoon), 0.0);
+          col += vec3(0.22, 0.28, 0.34) * (pow(m, 90.0) * 0.5 + pow(m, 10.0) * 0.08);
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+    })
+  );
+  sky.renderOrder = -2;
+  scene.add(sky);
+
   // 달: 아주 멀리 둔 빛나는 원판. 수면보다 뒤에 있어서 수평선 아래로 내려가면 바다에 가려짐
   const moonTex = (() => {
     const c = document.createElement("canvas");
@@ -153,6 +181,9 @@ function start() {
   moon.scale.setScalar(52);
   scene.add(moon);
   const MOON_DIST = 190;
+
+  // 한라산·성산일출봉 실루엣, 별, 한치잡이 배 불빛 (jeju.js)
+  const jeju = addJeju(THREE, scene, { isSmall });
   const moonDir = new THREE.Vector3();
   const moonHigh = new THREE.Color("#ffffff"), moonLow = new THREE.Color("#ffd9a8"); // 질수록 살짝 노을빛
 
@@ -164,6 +195,7 @@ function start() {
     // 세로로 긴 휴대폰 화면에서는 시야를 넓혀 수평선이 잘리지 않게
     camera.fov = camera.aspect < 0.8 ? 72 : 55;
     camera.updateProjectionMatrix();
+    jeju.layout(Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect * 170);
   }
   new ResizeObserver(() => { resize(); placeCamera(); }).observe(stage);
   resize();
@@ -178,10 +210,12 @@ function start() {
     const tilt = camera.aspect < 0.8 ? -4 : 1.4;
     camera.lookAt(0, tilt - p * 0.9, -30);
     uniforms.uCam.value.copy(camera.position);
+    sky.position.copy(camera.position);
 
     // 달 높이: 14도 → -3도 (수평선 아래로 반쯤 잠겼다가 사라짐)
     const elev = THREE.MathUtils.degToRad(14 - 17 * smooth(0, 0.95, p));
-    moonDir.set(0, Math.sin(elev), -Math.cos(elev));
+    const az = THREE.MathUtils.degToRad(8); // 한라산과 성산 사이 바다로 지도록 오른쪽으로 살짝
+    moonDir.set(Math.sin(az) * Math.cos(elev), Math.sin(elev), -Math.cos(az) * Math.cos(elev));
     uniforms.uMoon.value.copy(moonDir);
     moon.position.copy(camera.position).addScaledVector(moonDir, MOON_DIST);
     moon.material.color.copy(moonHigh).lerp(moonLow, smooth(0.3, 0.95, p));
@@ -223,6 +257,7 @@ function start() {
   function frame() {
     if (!visible || document.hidden) { running = false; clock.stop(); return; }
     uniforms.uTime.value += Math.min(clock.getDelta(), 0.05);
+    jeju.update(uniforms.uTime.value);
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
@@ -237,6 +272,7 @@ function start() {
   if (reduceMotion) {
     // 움직임 줄이기 설정을 켠 사용자에겐 한 장면만 그려서 보여줌
     uniforms.uTime.value = 4;
+    jeju.update(4);
     renderer.render(scene, camera);
     addEventListener("scroll", () => renderer.render(scene, camera), { passive: true });
   } else {

@@ -37,7 +37,7 @@ html { scroll-behavior: smooth; }
   background:
     linear-gradient(to bottom, #07090b 0%, #101a21 44%, #182a34 50%, #0b1419 51%, #05090c 100%);
 }
-.hero.live .stage { background: linear-gradient(to bottom, #07090b 0%, #0f1820 40%, #1a2b35 52%, #121c23 60%); }
+.hero.live .stage { background: linear-gradient(to bottom, #050b16 0%, #0c1c30 30%, #1a3249 48%, #26415a 54%, #1b3042 62%); }
 #ocean { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
 /* 글자가 물결 위에서도 잘 읽히도록 아래쪽을 어둡게 */
 .stage::after {

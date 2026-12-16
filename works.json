@@ -99,25 +99,6 @@
       "links": []
     },
     {
-      "category": "쇼핑몰",
-      "title": "은갈치 상세페이지",
-      "desc": "AI로 만든 제주 은갈치 상품 상세페이지. 손질·크기 선별·포장·조리법까지 한 장에 담은 세로형 페이지 (860×22,507px)",
-      "tools": [],
-      "thumb": "files/thumb/galchi-detail.jpg",
-      "vertical": true,
-      "pages": [
-        "files/detail/galchi-1.jpg",
-        "files/detail/galchi-2.jpg",
-        "files/detail/galchi-3.jpg",
-        "files/detail/galchi-4.jpg",
-        "files/detail/galchi-5.jpg",
-        "files/detail/galchi-6.jpg",
-        "files/detail/galchi-7.jpg",
-        "files/detail/galchi-8.jpg"
-      ],
-      "links": []
-    },
-    {
       "category": "영상",
       "title": "파도가 막아도, 약은 닿습니다",
       "desc": "제주 섬마을 드론 의약품 배송 이야기 (52초, 세로). 직접 찍은 용담해안도로 바다 영상에 AI 장면을 이어 붙임. #나의_혁신순간 제주 쇼츠 공모전 출품, 결과 발표 전이라 영상은 발표 후 공개",

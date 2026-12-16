@@ -5,6 +5,7 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
 
 const hero = document.querySelector(".hero");
+const stage = document.querySelector(".stage");
 const canvas = document.getElementById("ocean");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isSmall = matchMedia("(max-width: 640px)").matches;
@@ -125,27 +126,65 @@ function start() {
   const sea = new THREE.Mesh(geo, mat);
   scene.add(sea);
 
+  // 달: 아주 멀리 둔 빛나는 원판. 수면보다 뒤에 있어서 수평선 아래로 내려가면 바다에 가려짐
+  const moonTex = (() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const g = c.getContext("2d");
+    const glow = g.createRadialGradient(128, 128, 20, 128, 128, 128);
+    glow.addColorStop(0, "rgba(200,220,240,0.35)");
+    glow.addColorStop(0.35, "rgba(190,215,235,0.10)");
+    glow.addColorStop(1, "rgba(190,215,235,0)");
+    g.fillStyle = glow;
+    g.fillRect(0, 0, 256, 256);
+    const disc = g.createRadialGradient(118, 118, 4, 128, 128, 34);
+    disc.addColorStop(0, "#fbfdff");
+    disc.addColorStop(0.75, "#dbe5ec");
+    disc.addColorStop(1, "#c3d0da");
+    g.fillStyle = disc;
+    g.beginPath();
+    g.arc(128, 128, 34, 0, Math.PI * 2);
+    g.fill();
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  })();
+  const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: moonTex, transparent: true, depthWrite: false, fog: false }));
+  moon.scale.setScalar(52);
+  scene.add(moon);
+  const MOON_DIST = 190;
+  const moonDir = new THREE.Vector3();
+  const moonHigh = new THREE.Color("#ffffff"), moonLow = new THREE.Color("#ffd9a8"); // 질수록 살짝 노을빛
+
   // 크기 맞추기
   function resize() {
-    const w = hero.clientWidth, h = hero.clientHeight;
+    const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // 세로로 긴 휴대폰 화면에서는 시야를 넓혀 수평선이 잘리지 않게
     camera.fov = camera.aspect < 0.8 ? 72 : 55;
     camera.updateProjectionMatrix();
   }
-  new ResizeObserver(resize).observe(hero);
+  new ResizeObserver(() => { resize(); placeCamera(); }).observe(stage);
   resize();
 
-  // 스크롤에 따라 카메라가 수면으로 내려감
-  let sink = 0;
+  // 스크롤: 첫 화면이 붙어 있는 동안(p 0→1) 달이 수평선으로 지고 카메라가 수면 쪽으로 내려감
+  const smooth = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
   function placeCamera() {
-    const p = Math.min(Math.max(scrollY / hero.clientHeight, 0), 1);
-    sink = p;
-    camera.position.set(0, 3.4 - p * 2.9, 9);
-    camera.lookAt(0, 1.4 - p * 1.6, -30);
+    const room = Math.max(hero.offsetHeight - stage.clientHeight, 1);
+    const p = Math.min(Math.max(scrollY / room, 0), 1);
+    camera.position.set(0, 3.4 - p * 1.6, 9);
+    // 세로로 긴 휴대폰은 글자가 화면 아래 절반을 차지하므로 카메라를 숙여 수평선을 위로 올림
+    const tilt = camera.aspect < 0.8 ? -4 : 1.4;
+    camera.lookAt(0, tilt - p * 0.9, -30);
     uniforms.uCam.value.copy(camera.position);
-    canvas.style.opacity = String(1 - p * 0.85);
+
+    // 달 높이: 14도 → -3도 (수평선 아래로 반쯤 잠겼다가 사라짐)
+    const elev = THREE.MathUtils.degToRad(14 - 17 * smooth(0, 0.95, p));
+    moonDir.set(0, Math.sin(elev), -Math.cos(elev));
+    uniforms.uMoon.value.copy(moonDir);
+    moon.position.copy(camera.position).addScaledVector(moonDir, MOON_DIST);
+    moon.material.color.copy(moonHigh).lerp(moonLow, smooth(0.3, 0.95, p));
   }
   addEventListener("scroll", placeCamera, { passive: true });
   placeCamera();

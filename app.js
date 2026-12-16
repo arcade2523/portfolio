@@ -41,13 +41,42 @@ function renderProfile(p) {
   }
 }
 
+// 세로 영상을 크게 보여주는 팝업
+function openPlayer(w) {
+  const video = el("video", { src: w.video, controls: "", autoplay: "", playsinline: "" });
+  const close = el("button", { class: "lb-close", "aria-label": "닫기", text: "✕" });
+  const box = el("div", { class: "lightbox", role: "dialog", "aria-label": w.title }, [
+    el("div", { class: "lb-inner" }, [video, el("p", { class: "lb-title", text: w.title })]),
+    close,
+  ]);
+  const shut = () => { video.pause(); box.remove(); document.body.style.overflow = ""; removeEventListener("keydown", onKey); };
+  const onKey = (e) => { if (e.key === "Escape") shut(); };
+  close.addEventListener("click", shut);
+  box.addEventListener("click", (e) => { if (e.target === box) shut(); });
+  addEventListener("keydown", onKey);
+  document.body.style.overflow = "hidden";
+  document.body.append(box);
+  close.focus();
+}
+
 function media(w) {
-  const box = el("div", { class: "media" });
+  const box = el("div", { class: "media" + (w.vertical ? " tall" : "") });
   const vid = youtubeId(w.youtube);
   const thumb = w.thumb || (vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : "");
 
-  if (thumb) box.append(el("img", { src: thumb, alt: w.title, loading: "lazy" }));
-  else box.append(el("div", { class: "placeholder", text: "썸네일 준비 중" }));
+  if (thumb) {
+    // 세로 썸네일은 뒤에 흐린 같은 그림을 깔고 가운데 놓음
+    if (w.vertical) box.append(el("div", { class: "blur", style: `background-image:url("${thumb}")` }));
+    box.append(el("img", { src: thumb, alt: w.title, loading: "lazy" }));
+  } else box.append(el("div", { class: "placeholder", text: w.status || "썸네일 준비 중" }));
+  if (w.status) box.append(el("span", { class: "badge", text: w.status }));
+
+  // 사이트에 올린 영상 파일: 누르면 팝업으로 크게 재생
+  if (w.video) {
+    const btn = el("button", { class: "play", "aria-label": `${w.title} 재생` });
+    btn.addEventListener("click", () => openPlayer(w));
+    box.append(btn);
+  }
 
   // 유튜브: 누르면 그 자리에서 재생
   if (vid) {
@@ -70,7 +99,7 @@ function card(w) {
   const vid = youtubeId(w.youtube);
   if (vid) links.unshift({ label: "유튜브에서 보기", url: w.youtube });
 
-  const hasContent = vid || w.audio || links.length;
+  const hasContent = vid || w.video || w.audio || links.length || w.status;
 
   return el("article", { class: "card" }, [
     media(w),

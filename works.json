@@ -33,6 +33,24 @@
   ],
   "works": [
     {
+      "category": "영상",
+      "title": "홍열이네 크리스마스 산타 쇼츠 4부작",
+      "desc": "제주 매운요리 전문점 외주. 대사 없는 무음 촬영본 3분을 'VIP 산타 의전 작전' B급 코믹 시리즈 4편으로 기획·편집. 스토리보드 2안 제안, AI 내레이션·밈 자막·트래킹 모자이크",
+      "tools": [
+        "ElevenLabs",
+        "ffmpeg 편집"
+      ],
+      "thumb": "files/thumb/hongyeol.jpg",
+      "vertical": true,
+      "video": "files/hongyeol/ep1.mp4",
+      "links": [
+        {
+          "label": "제작 과정 보기",
+          "url": "hongyeol.html"
+        }
+      ]
+    },
+    {
       "category": "쇼핑몰",
       "title": "제주 바다에서 식탁까지 · 간판 쇼츠",
       "desc": "AI로 만든 제주 바닷속 은갈치·옥돔·고등어가 실제 상품 사진으로 바뀌는 쇼핑몰 대표 쇼츠 (26초). 컷마다 실제 상품 사진에서 끝나도록 연출",

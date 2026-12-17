@@ -124,7 +124,7 @@ function card(w) {
       w.audio ? el("audio", { controls: "", preload: "none", src: w.audio }) : null,
       links.length
         ? el("div", { class: "links" },
-            links.map((l) => el("a", { href: l.url, target: "_blank", rel: "noopener", text: l.label })))
+            links.map((l) => el("a", /^https?:/.test(l.url) ? { href: l.url, target: "_blank", rel: "noopener", text: l.label } : { href: l.url, text: l.label })))
         : null,
       hasContent ? null : el("p", { class: "soon", text: "작업물 준비 중" }),
     ]),

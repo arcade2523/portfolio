@@ -132,8 +132,41 @@
     },
     {
       "category": "스토리보드",
+      "title": "아덴 연대기 #8 · 프린테사",
+      "desc": "「동생에게 처형당한 성녀, 악마에게 영혼을 판 황제」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
+      "tools": [
+        "Claude",
+        "ElevenLabs"
+      ],
+      "youtube": "https://www.youtube.com/watch?v=d1WwL1YQFsM",
+      "links": []
+    },
+    {
+      "category": "스토리보드",
+      "title": "아덴 연대기 #7 · 타르카이",
+      "desc": "「신을 구하러 간 오크」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
+      "tools": [
+        "Claude",
+        "ElevenLabs"
+      ],
+      "youtube": "https://www.youtube.com/watch?v=rAFHG-KakHQ",
+      "links": []
+    },
+    {
+      "category": "스토리보드",
+      "title": "아덴 연대기 #6 · 닥터 카오스",
+      "desc": "「소심한 장인은 어쩌다 미치광이가 되었나」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
+      "tools": [
+        "Claude",
+        "ElevenLabs"
+      ],
+      "youtube": "https://www.youtube.com/watch?v=C5QOV4FOZoc",
+      "links": []
+    },
+    {
+      "category": "스토리보드",
       "title": "아덴 연대기 #5 · 파리스",
-      "desc": "대륙을 통일한 용병, 단 한 번의 패배로 무너지다. 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
+      "desc": "「대륙을 통일한 용병, 단 한 번의 패배로 무너지다」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
       "tools": [
         "Claude",
         "ElevenLabs"
@@ -145,7 +178,7 @@
     {
       "category": "스토리보드",
       "title": "아덴 연대기 #4 · 아리아",
-      "desc": "연인을 깨우려다 황제를 깨운 여인. 리니지2M 세계관 스토리 시리즈",
+      "desc": "「연인을 깨우려다 황제를 깨운 여인」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
       "tools": [
         "Claude",
         "ElevenLabs"
@@ -157,13 +190,35 @@
     {
       "category": "스토리보드",
       "title": "아덴 연대기 #3 · 슈나이만",
-      "desc": "엘프의 제자는 어떻게 황제가 되었나. 리니지2M 세계관 스토리 시리즈",
+      "desc": "「엘프의 제자는 어떻게 황제가 되었나」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
       "tools": [
         "Claude",
         "ElevenLabs"
       ],
       "youtube": "https://www.youtube.com/watch?v=yhJUqzAj6xQ",
       "thumb": "",
+      "links": []
+    },
+    {
+      "category": "스토리보드",
+      "title": "아덴 연대기 #2 · 베오라",
+      "desc": "「마릴리온은 원래 엘프의 여왕이었다」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
+      "tools": [
+        "Claude",
+        "ElevenLabs"
+      ],
+      "youtube": "https://www.youtube.com/watch?v=lHTDJdxomEM",
+      "links": []
+    },
+    {
+      "category": "스토리보드",
+      "title": "아덴 연대기 #1 · 미트라엘",
+      "desc": "「다크엘프는 어떻게 태어났을까?」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
+      "tools": [
+        "Claude",
+        "ElevenLabs"
+      ],
+      "youtube": "https://www.youtube.com/watch?v=Y38ac3zYOA0",
       "links": []
     },
     {

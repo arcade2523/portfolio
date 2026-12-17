@@ -2,7 +2,7 @@
   "profile": {
     "name": "김지한",
     "tagline": "제주에서 일하는 1인 AI 크리에이터",
-    "intro": "제주에서 수산물 쇼핑몰 '큰아빠네생선가게'를 운영하고, 리니지2M 유튜브 채널 '오락실'을 만듭니다. 영상·음악·스토리보드·웹·쇼핑몰 콘텐츠를 AI 도구로 직접 기획하고 제작합니다.",
+    "intro": "제주에서 수산물 쇼핑몰을 운영하고, 게임 유튜브 채널을 만듭니다. 영상·음악·스토리보드·웹·쇼핑몰 콘텐츠를 AI 도구로 직접 기획하고 제작합니다.",
     "photo": "",
     "contacts": [
       {
@@ -14,12 +14,12 @@
         "url": "tel:010-9561-9590"
       },
       {
-        "label": "유튜브 '오락실'",
-        "url": "https://www.youtube.com/channel/UCDfaOyaSG0VrCfqWd6YVeUQ"
+        "label": "자사몰",
+        "url": "https://unclefish.co.kr"
       },
       {
-        "label": "큰아빠네생선가게",
-        "url": "https://unclefish.co.kr"
+        "label": "인스타그램",
+        "url": "https://www.instagram.com/no.1_unclefish/"
       }
     ]
   },

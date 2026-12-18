@@ -117,10 +117,6 @@ function card(w) {
       el("span", { class: "cat", text: w.category }),
       el("h2", { text: w.title }),
       el("p", { class: "desc", text: w.desc }),
-      w.tools?.length
-        ? el("ul", { class: "tools", "aria-label": "사용한 AI 도구" },
-            w.tools.map((t) => el("li", { text: t })))
-        : null,
       w.audio ? el("audio", { controls: "", preload: "none", src: w.audio }) : null,
       links.length
         ? el("div", { class: "links" },

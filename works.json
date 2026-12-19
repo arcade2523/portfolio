@@ -45,7 +45,8 @@
           "label": "제작 과정 보기",
           "url": "hongyeol.html"
         }
-      ]
+      ],
+      "gen": true
     },
     {
       "category": "쇼핑몰",

@@ -128,11 +128,14 @@ function card(w) {
 }
 
 function renderWorks(data) {
-  const tabs = ["전체", ...data.categories];
+  const gen = data.genTab;
+  const tabs = ["전체", ...(gen ? [gen] : []), ...data.categories];
   let current = "전체";
 
   const draw = () => {
-    const list = current === "전체" ? data.works : data.works.filter((w) => w.category === current);
+    const list = current === "전체" ? data.works
+      : current === gen ? data.works.filter((w) => w.gen)
+      : data.works.filter((w) => w.category === current);
     $("grid").replaceChildren(...list.map(card));
     $("count").textContent = `작업물 ${list.length}개`;
     for (const b of $("tabs").children) b.setAttribute("aria-selected", b.dataset.cat === current);

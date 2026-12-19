@@ -23,6 +23,7 @@
       }
     ]
   },
+  "genTab": "AI 생성 작업",
   "categories": [
     "영상",
     "음악",
@@ -53,7 +54,8 @@
       "thumb": "files/thumb/sea-main.jpg",
       "video": "files/video/sea-main.mp4",
       "vertical": true,
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "쇼핑몰",
@@ -62,7 +64,8 @@
       "thumb": "files/thumb/galchi-silver.jpg",
       "video": "files/video/galchi-silver.mp4",
       "vertical": true,
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "쇼핑몰",
@@ -71,7 +74,8 @@
       "thumb": "files/thumb/galchi-weight.jpg",
       "video": "files/video/galchi-weight.mp4",
       "vertical": true,
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "쇼핑몰",
@@ -80,7 +84,8 @@
       "thumb": "files/thumb/galchi-grill.jpg",
       "video": "files/video/galchi-grill.mp4",
       "vertical": true,
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "쇼핑몰",
@@ -89,7 +94,8 @@
       "thumb": "files/thumb/galchi-unbox.jpg",
       "video": "files/video/galchi-unbox.mp4",
       "vertical": true,
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "영상",
@@ -97,28 +103,32 @@
       "desc": "제주 섬마을 드론 의약품 배송 이야기 (52초, 세로). 직접 찍은 용담해안도로 바다 영상에 AI 장면을 이어 붙임. #나의_혁신순간 제주 쇼츠 공모전 출품, 결과 발표 전이라 영상은 발표 후 공개",
       "status": "심사 중",
       "thumb": "",
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "스토리보드",
       "title": "아덴 연대기 #8 · 프린테사",
       "desc": "「동생에게 처형당한 성녀, 악마에게 영혼을 판 황제」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
       "youtube": "https://www.youtube.com/watch?v=d1WwL1YQFsM",
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "스토리보드",
       "title": "아덴 연대기 #7 · 타르카이",
       "desc": "「신을 구하러 간 오크」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
       "youtube": "https://www.youtube.com/watch?v=rAFHG-KakHQ",
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "스토리보드",
       "title": "아덴 연대기 #6 · 닥터 카오스",
       "desc": "「소심한 장인은 어쩌다 미치광이가 되었나」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
       "youtube": "https://www.youtube.com/watch?v=C5QOV4FOZoc",
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "스토리보드",
@@ -126,7 +136,8 @@
       "desc": "「대륙을 통일한 용병, 단 한 번의 패배로 무너지다」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
       "youtube": "https://www.youtube.com/watch?v=-IHpyUVg7bM",
       "thumb": "",
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "스토리보드",
@@ -134,7 +145,8 @@
       "desc": "「연인을 깨우려다 황제를 깨운 여인」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
       "youtube": "https://www.youtube.com/watch?v=GS3HCC17AUU",
       "thumb": "",
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "스토리보드",
@@ -142,21 +154,24 @@
       "desc": "「엘프의 제자는 어떻게 황제가 되었나」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
       "youtube": "https://www.youtube.com/watch?v=yhJUqzAj6xQ",
       "thumb": "",
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "스토리보드",
       "title": "아덴 연대기 #2 · 베오라",
       "desc": "「마릴리온은 원래 엘프의 여왕이었다」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
       "youtube": "https://www.youtube.com/watch?v=lHTDJdxomEM",
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "스토리보드",
       "title": "아덴 연대기 #1 · 미트라엘",
       "desc": "「다크엘프는 어떻게 태어났을까?」 리니지2M 세계관 인물 이야기를 콘티로 짜서 만든 스토리 영상",
       "youtube": "https://www.youtube.com/watch?v=Y38ac3zYOA0",
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "웹",
@@ -176,7 +191,8 @@
       "desc": "제주 영등할망 설화를 제주어 가사로 부른 곡 (3분 32초). 제1회 제주어 AI 음악 경진대회 출품, 12월 31일 발표 후 공개",
       "status": "심사 중",
       "thumb": "",
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "음악",
@@ -184,7 +200,8 @@
       "desc": "제주어 스토리 2탄. 사냥꾼 화살에 맞은 옥황상제가 한라산 꼭대기를 뽑아 던져 산방산과 백록담이 생겼다는 전설을 제주어 타령조 민요로 부른 곡 (3분 18초). 제1회 제주어 AI 음악 경진대회 출품, 12월 31일 발표 후 공개",
       "thumb": "",
       "links": [],
-      "status": "심사 중"
+      "status": "심사 중",
+      "gen": true
     },
     {
       "category": "영상",
@@ -192,7 +209,8 @@
       "desc": "아버지의 수산물 가공 공장을 클레이(점토) 애니메이션풍으로 담는 숏폼. 2026 「우리 지역 알짜 챔피언」 공모전 AI 영상 분야 출품 예정",
       "status": "제작 중",
       "thumb": "",
-      "links": []
+      "links": [],
+      "gen": true
     },
     {
       "category": "영상",

@@ -11,7 +11,7 @@
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const STORE = "mindmap-added-v1";
+  const STORE = "mindmap-added-v2";
 
   const N = [], by = {};
   let seq = 0;

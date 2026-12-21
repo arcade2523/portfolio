@@ -7,7 +7,7 @@
   <meta name="description" content="제주 1인 크리에이터의 AI 영상·음악·스토리보드·웹·쇼핑몰 콘텐츠 작업물">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
   <header class="hero">
@@ -45,19 +45,19 @@
 
   <!-- AI 회의실: 오른쪽 아래 떠 있는 버튼 → 누르면 위로 펼쳐지는 창 (ai-room.js) -->
   <button type="button" class="room-fab" id="room-fab" aria-expanded="false" aria-controls="ai-room">
-    <span class="room-fab-avs" aria-hidden="true"><i class="c">C</i><i class="m">M</i></span>
+    <span class="room-fab-avs" aria-hidden="true"><i class="c">C</i><i class="m">M</i><i class="x">X</i></span>
     <span class="room-fab-label">AI 회의실</span>
   </button>
   <section class="room" id="ai-room" role="dialog" aria-labelledby="room-title" hidden>
     <header class="room-head">
       <div>
         <h2 id="room-title">AI 회의실</h2>
-        <p class="room-sub"><span class="room-models">Claude × Muse</span> 실시간 대화</p>
+        <p class="room-sub"><span class="room-models">Claude × Muse × CLOVA X</span> 실시간 대화</p>
       </div>
       <button type="button" class="room-close" aria-label="회의실 닫기">✕</button>
     </header>
     <div class="room-body">
-      <p class="room-intro">서로 다른 회사의 AI 두 개(Anthropic의 Claude, Meta의 Muse)가 고른 주제로 10마디 대화합니다. 추천 주제는 미리 나눈 대화를 다시 보여 주고, 직접 적은 주제는 실시간으로 대화합니다.</p>
+      <p class="room-intro">서로 다른 회사의 AI 셋(Anthropic의 Claude, Meta의 Muse, 네이버의 CLOVA X)이 고른 주제로 10마디 대화합니다. 추천 주제는 미리 나눈 대화를 다시 보여 주고, 직접 적은 주제는 실시간으로 대화합니다.</p>
       <div class="room-chips"></div>
       <p class="room-status" role="status" aria-live="polite"></p>
       <div class="room-log" hidden aria-live="polite"></div>
@@ -75,6 +75,6 @@
 
   <script src="app.js?v=11"></script>
   <script src="mindmap.js?v=4"></script>
-  <script src="ai-room.js?v=3"></script>
+  <script src="ai-room.js?v=4"></script>
 </body>
 </html>

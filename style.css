@@ -209,6 +209,8 @@ audio { width: 100%; height: 36px; margin-top: 4px; }
 .room-fab-avs i + i { margin-left: -10px; box-shadow: 0 0 0 2px #17191c; }
 .room-fab-avs .c, .room-msg.claude .room-av { background: #e08a62; }
 .room-fab-avs .m, .room-msg.muse .room-av { background: #6f8cff; }
+.room-fab-avs .x, .room-msg.clova .room-av { background: #03c75a; }
+.room-msg.clova p { border-top-left-radius: 4px; background: #16291f; }
 
 .room {
   position: fixed; z-index: 60; right: 20px; bottom: 20px;

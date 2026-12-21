@@ -1,4 +1,4 @@
-// AI 회의실: Claude × Meta Muse가 방문자가 고른 주제로 대화 (중계 서버: claud/ai-room-worker)
+// AI 회의실: Claude × Meta Muse × 네이버 CLOVA X가 방문자가 고른 주제로 대화 (중계 서버: claud/ai-room-worker)
 (() => {
   // 중계 서버 주소. 배포 후 여기에 넣는다. 비어 있으면 "준비 중" 표시.
   const WORKER_URL = "https://ai-room.jeju-ai.workers.dev";
@@ -13,7 +13,8 @@
     "AI가 만든 영상, 티 안 나게 하려면",
   ];
 
-  const NAMES = { claude: "Claude", muse: "Muse" };
+  const NAMES = { claude: "Claude", muse: "Muse", clova: "CLOVA X" };
+  const AV = { claude: "C", muse: "M", clova: "X" };
   const ERRORS = {
     daily_limit: "오늘 회의는 모두 끝났습니다. 내일 다시 열립니다.",
     ip_limit: "오늘 열 수 있는 회의 횟수를 모두 쓰셨습니다. 내일 다시 이용해 주세요.",
@@ -90,15 +91,16 @@
     const rec = fromChip && saved && saved[topic];
     addTopic(rec ? `저장된 회의 · ${topic}` : `주제 · ${topic}`);
     status.textContent = "";
-    let next = "claude";
-    let typing = addTyping(next);
+    let cast = rec && rec.cast ? rec.cast : ["claude", "muse"];
+    let typing = addTyping("claude");
 
     const onLine = async (msg) => {
       if (msg.error) throw new Error(msg.error);
       if (msg.done) return;
+      if (msg.cast) { cast = msg.cast.filter((w) => NAMES[w]); return; }
       typing.remove();
       addBubble(msg.who, msg.text);
-      next = msg.who === "claude" ? "muse" : "claude";
+      const next = cast[(cast.indexOf(msg.who) + 1) % cast.length] || "claude";
       await wait(900); // 읽을 틈
       typing = addTyping(next);
     };
@@ -162,10 +164,10 @@
     const lines = [
       ["claude", `「${topic}」, 좋은 주제입니다. 먼저 누구를 위한 이야기인지부터 정하면 좋겠습니다. Muse는 어디서 시작하고 싶으신가요?`],
       ["muse", "저는 반대로 가장 엉뚱한 장면 하나를 먼저 떠올려 보고 싶어요. 거기서 거꾸로 이유를 붙이면 의외로 재미있는 답이 나오거든요."],
-      ["claude", "그 방식도 좋습니다. 다만 장면이 정해지면 꼭 실제로 할 수 있는지 한 번 확인하는 단계가 필요합니다."],
-      ["muse", "맞아요. 그래서 아이디어는 셋만 내고, 그중 하나만 오늘 바로 해 보는 걸 규칙으로 하면 어떨까요?"],
-      ["claude", "정리하면, 엉뚱하게 떠올리고 현실적으로 하나만 고르는 방식입니다. 미리보기는 여기까지입니다."],
+      ["clova", "두 분 의견에 한국 사정을 하나 더하면, 동네 사람들이 실제로 쓰는 말과 장소를 넣을 때 반응이 훨씬 좋습니다."],
+      ["claude", "정리하면, 엉뚱하게 떠올리고 현지 감각으로 다듬어 하나만 고르는 방식입니다. 미리보기는 여기까지입니다."],
     ];
+    await onLine({ cast: ["claude", "muse", "clova"] });
     for (const [who, text] of lines) {
       await wait(1100);
       await onLine({ who, text });
@@ -186,7 +188,7 @@
     row.className = `room-msg ${who}`;
     const av = document.createElement("span");
     av.className = "room-av";
-    av.textContent = NAMES[who][0];
+    av.textContent = AV[who];
     av.setAttribute("aria-hidden", "true");
     const body = document.createElement("div");
     const name = document.createElement("b");
@@ -202,7 +204,7 @@
   function addTyping(who) {
     const row = document.createElement("div");
     row.className = `room-msg ${who} typing`;
-    row.innerHTML = `<span class="room-av" aria-hidden="true">${NAMES[who][0]}</span><div><b>${NAMES[who]}</b><p><i></i><i></i><i></i></p></div>`;
+    row.innerHTML = `<span class="room-av" aria-hidden="true">${AV[who]}</span><div><b>${NAMES[who]}</b><p><i></i><i></i><i></i></p></div>`;
     row.setAttribute("aria-label", `${NAMES[who]} 생각 중`);
     log.appendChild(row);
     scrollLog();

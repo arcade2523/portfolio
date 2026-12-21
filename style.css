@@ -288,4 +288,6 @@ audio { width: 100%; height: 36px; margin-top: 4px; }
   .lightbox.art .art-body { padding: 22px 18px 28px; max-height: 92dvh; }
   .art-body h2 { font-size: 20px; }
 }
-
+.art-shot { margin: 14px 0 6px; }
+.art-shot img { width: 100%; border-radius: 10px; border: 1px solid #2a2e33; display: block; cursor: zoom-in; }
+.art-shot figcaption { margin-top: 6px; font-size: 12.5px; color: #8a9099; line-height: 1.5; }

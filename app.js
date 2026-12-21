@@ -69,7 +69,14 @@ function openArticle(w) {
     el("span", { class: "cat", text: w.category }),
     el("h2", { text: w.title }),
     w.thumb ? el("img", { class: "art-thumb", src: w.thumb, alt: "" }) : null,
-    ...w.article.flatMap((s) => [el("h3", { text: s.h }), ...s.p.map((t) => el("p", { text: t }))]),
+    ...w.article.flatMap((s) => [
+      el("h3", { text: s.h }),
+      ...s.p.map((t) => el("p", { text: t })),
+      s.img ? el("figure", { class: "art-shot" }, [
+        el("a", { href: s.img, target: "_blank", rel: "noopener", title: "크게 보기" }, el("img", { src: s.img, alt: s.cap || "", loading: "lazy" })),
+        s.cap ? el("figcaption", { text: s.cap }) : null,
+      ]) : null,
+    ]),
   ]);
   const box = el("div", { class: "lightbox art", role: "dialog", "aria-label": w.title }, [body, close]);
   const shut = () => { box.remove(); document.body.style.overflow = ""; removeEventListener("keydown", onKey); };

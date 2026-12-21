@@ -1,4 +1,4 @@
-// AI 회의실: Claude × Meta Muse × 네이버 CLOVA X가 방문자가 고른 주제로 대화 (중계 서버: claud/ai-room-worker)
+// AI 창의 「AI 회의실」 탭 + 창 열기/닫기·탭 전환: Claude × Meta Muse × 네이버 CLOVA X가 방문자가 고른 주제로 대화 (중계 서버: claud/ai-room-worker)
 (() => {
   // 중계 서버 주소. 배포 후 여기에 넣는다. 비어 있으면 "준비 중" 표시.
   const WORKER_URL = "https://ai-room.jeju-ai.workers.dev";
@@ -25,30 +25,49 @@
 
   const root = document.getElementById("ai-room");
   if (!root) return;
-  const chips = root.querySelector(".room-chips");
-  const form = root.querySelector(".room-form");
+  const pane = document.getElementById("pane-room");
+  const chips = pane.querySelector(".room-chips");
+  const form = pane.querySelector(".room-form");
   const input = form.querySelector("input");
   const btn = form.querySelector("button");
-  const log = root.querySelector(".room-log");
-  const status = root.querySelector(".room-status");
-  const body = root.querySelector(".room-body");
+  const log = pane.querySelector(".room-log");
+  const status = pane.querySelector(".room-status");
+  const body = pane.querySelector(".room-body");
   const fab = document.getElementById("room-fab");
   const closeBtn = root.querySelector(".room-close");
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
 
-  // 떠 있는 버튼 → 창 열기/닫기
+  // 탭 전환: 물어보기 ↔ AI 회의실 (진행 중인 대화는 그대로 둠)
+  function showTab(tab) {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    }
+    focusInput();
+  }
+  function focusInput() {
+    const open = tabs.find((t) => t.getAttribute("aria-selected") === "true");
+    const field = document.getElementById(open.getAttribute("aria-controls")).querySelector("input");
+    (field.disabled ? closeBtn : field).focus({ preventScroll: true });
+  }
+  tabs.forEach((t) => t.addEventListener("click", () => showTab(t)));
+
+  // 떠 있는 버튼 → 창 열기/닫기 (다른 스크립트도 쓰도록 밖에 내놓음)
   function openRoom() {
     root.hidden = false;
     fab.setAttribute("aria-expanded", "true");
-    (input.disabled ? closeBtn : input).focus({ preventScroll: true });
+    focusInput();
   }
-  function closeRoom() {
+  function closeRoom(keepFocus) {
     root.hidden = true;
     fab.setAttribute("aria-expanded", "false");
-    fab.focus({ preventScroll: true });
+    if (!keepFocus) fab.focus({ preventScroll: true });
   }
+  window.aiPanel = { open: openRoom, close: closeRoom };
   fab.addEventListener("click", openRoom);
-  closeBtn.addEventListener("click", closeRoom);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !root.hidden) closeRoom(); });
+  closeBtn.addEventListener("click", () => closeRoom());
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !root.hidden && !document.querySelector(".lightbox")) closeRoom(); });
 
   TOPICS.forEach((t) => {
     const b = document.createElement("button");

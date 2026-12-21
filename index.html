@@ -7,7 +7,7 @@
   <meta name="description" content="제주 1인 크리에이터의 AI 영상·음악·스토리보드·웹·쇼핑몰 콘텐츠 작업물">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
   <header class="hero">
@@ -43,38 +43,57 @@
     <section class="grid" id="grid"></section>
   </main>
 
-  <!-- AI 회의실: 오른쪽 아래 떠 있는 버튼 → 누르면 위로 펼쳐지는 창 (ai-room.js) -->
+  <!-- AI 창: 오른쪽 아래 떠 있는 버튼 하나 → 펼쳐지는 창 안에 「물어보기」(ask.js)·「AI 회의실」(ai-room.js) 탭 -->
   <button type="button" class="room-fab" id="room-fab" aria-expanded="false" aria-controls="ai-room">
     <span class="room-fab-avs" aria-hidden="true"><i class="c">C</i><i class="m">M</i><i class="x">X</i></span>
-    <span class="room-fab-label">AI 회의실</span>
+    <span class="room-fab-label">AI에게 물어보기</span>
   </button>
-  <section class="room" id="ai-room" role="dialog" aria-labelledby="room-title" hidden>
+  <section class="room" id="ai-room" role="dialog" aria-label="AI 창" hidden>
     <header class="room-head">
-      <div>
-        <h2 id="room-title">AI 회의실</h2>
-        <p class="room-sub"><span class="room-models">Claude × Muse × CLOVA X</span> 실시간 대화</p>
+      <div class="room-tabs" role="tablist">
+        <button type="button" role="tab" id="tab-ask" aria-controls="pane-ask" aria-selected="true">물어보기</button>
+        <button type="button" role="tab" id="tab-room" aria-controls="pane-room" aria-selected="false">AI 회의실</button>
       </div>
-      <button type="button" class="room-close" aria-label="회의실 닫기">✕</button>
+      <button type="button" class="room-close" aria-label="창 닫기">✕</button>
     </header>
-    <div class="room-body">
-      <p class="room-intro">서로 다른 회사의 AI 셋(Anthropic의 Claude, Meta의 Muse, 네이버의 CLOVA X)이 고른 주제로 10마디 대화합니다. 추천 주제는 미리 나눈 대화를 다시 보여 주고, 직접 적은 주제는 실시간으로 대화합니다.</p>
-      <div class="room-chips"></div>
-      <p class="room-status" role="status" aria-live="polite"></p>
-      <div class="room-log" hidden aria-live="polite"></div>
+
+    <div class="room-pane" id="pane-ask" role="tabpanel" aria-labelledby="tab-ask">
+      <div class="room-body">
+        <p class="room-intro">이 사이트의 작업물에 대해 궁금한 것을 물어보세요. Anthropic의 Claude가 포트폴리오에 올라온 내용만 보고 답하고, 관련 작업물을 바로 열어 드립니다.</p>
+        <div class="room-chips"></div>
+        <p class="room-status" role="status" aria-live="polite"></p>
+        <div class="room-log" aria-live="polite"></div>
+      </div>
+      <form class="room-form">
+        <input type="text" maxlength="200" placeholder="예: 식당 홍보 영상도 만드시나요?" aria-label="질문">
+        <button type="submit">묻기</button>
+      </form>
+      <p class="room-note">AI 답변이라 틀린 내용이 있을 수 있습니다 · 작업 의뢰·비용은 위쪽 연락처로 문의</p>
     </div>
-    <form class="room-form">
-      <input type="text" maxlength="40" placeholder="직접 주제 적기 (2~40자)" aria-label="대화 주제">
-      <button type="submit">시작</button>
-    </form>
-    <p class="room-note">AI가 즉석에서 만든 대화라 틀린 내용이 있을 수 있습니다 · 하루 이용 횟수 제한</p>
+
+    <div class="room-pane" id="pane-room" role="tabpanel" aria-labelledby="tab-room" hidden>
+      <div class="room-body">
+        <p class="room-sub"><span class="room-models">Claude × Muse × CLOVA X</span> 실시간 대화</p>
+        <p class="room-intro">서로 다른 회사의 AI 셋(Anthropic의 Claude, Meta의 Muse, 네이버의 CLOVA X)이 고른 주제로 10마디 대화합니다. 추천 주제는 미리 나눈 대화를 다시 보여 주고, 직접 적은 주제는 실시간으로 대화합니다.</p>
+        <div class="room-chips"></div>
+        <p class="room-status" role="status" aria-live="polite"></p>
+        <div class="room-log" hidden aria-live="polite"></div>
+      </div>
+      <form class="room-form">
+        <input type="text" maxlength="40" placeholder="직접 주제 적기 (2~40자)" aria-label="대화 주제">
+        <button type="submit">시작</button>
+      </form>
+      <p class="room-note">AI가 즉석에서 만든 대화라 틀린 내용이 있을 수 있습니다 · 하루 이용 횟수 제한</p>
+    </div>
   </section>
 
   <footer class="wrap footer">
     <p>© <span id="year"></span> <span id="footer-name"></span></p>
   </footer>
 
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
   <script src="mindmap.js?v=4"></script>
-  <script src="ai-room.js?v=4"></script>
+  <script src="ai-room.js?v=5"></script>
+  <script src="ask.js?v=1"></script>
 </body>
 </html>

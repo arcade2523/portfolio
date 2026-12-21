@@ -183,9 +183,26 @@ function renderWorks(data) {
   draw();
 }
 
+// 안내 비서(ask.js)가 제목으로 작업물을 여는 통로
+window.portfolio = {
+  works: [],
+  canOpen(title) {
+    const w = this.works.find((x) => x.title === title);
+    return !!(w && (w.article || w.video || w.pages || youtubeId(w.youtube) || (w.links || []).some((l) => /^https?:/.test(l.url))));
+  },
+  open(title) {
+    const w = this.works.find((x) => x.title === title);
+    if (!w) return;
+    if (w.article) return openArticle(w);
+    if (w.video || w.pages) return openPlayer(w);
+    const url = youtubeId(w.youtube) ? w.youtube : ((w.links || []).find((l) => /^https?:/.test(l.url)) || {}).url;
+    if (url) window.open(url, "_blank", "noopener");
+  },
+};
+
 fetch("works.json", { cache: "no-cache" })
   .then((r) => r.json())
-  .then((data) => { renderProfile(data.profile); renderWorks(data); })
+  .then((data) => { renderProfile(data.profile); renderWorks(data); window.portfolio.works = data.works; })
   .catch((e) => {
     $("grid").textContent = "works.json을 읽지 못했습니다. 쉼표나 따옴표가 빠졌는지 확인해 주세요.";
     console.error(e);

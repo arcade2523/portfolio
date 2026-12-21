@@ -53,7 +53,7 @@
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = t;
-    b.addEventListener("click", () => { input.value = t; start(t); });
+    b.addEventListener("click", () => start(t, true));
     chips.appendChild(b);
   });
 
@@ -71,7 +71,14 @@
 
   let running = false;
 
-  async function start(raw) {
+  // 추천 주제는 미리 만들어 둔 대화(ai-room-saved.json)를 보여 줌 → 비용 0원
+  let saved = null;
+  const savedReady = fetch("ai-room-saved.json?v=1")
+    .then((r) => (r.ok ? r.json() : []))
+    .then((list) => { saved = Object.fromEntries(list.map((c) => [c.topic, c])); })
+    .catch(() => { saved = {}; });
+
+  async function start(raw, fromChip = false) {
     const topic = String(raw || "").replace(/\s+/g, " ").trim();
     if (running) return;
     if (topic.length < 2 || topic.length > 40) { status.textContent = ERRORS.bad_topic; return; }
@@ -79,7 +86,9 @@
     setBusy(true);
     log.innerHTML = "";
     log.hidden = false;
-    addTopic(topic);
+    if (fromChip) await savedReady;
+    const rec = fromChip && saved && saved[topic];
+    addTopic(rec ? `저장된 회의 · ${topic}` : `주제 · ${topic}`);
     status.textContent = "";
     let next = "claude";
     let typing = addTyping(next);
@@ -95,7 +104,8 @@
     };
 
     try {
-      if (DEMO) await demo(topic, onLine);
+      if (rec) await replay(rec, onLine);
+      else if (DEMO) await demo(topic, onLine);
       else await stream(topic, onLine);
       status.textContent = "회의가 끝났습니다. 다른 주제로도 열어 보세요.";
     } catch (e) {
@@ -138,6 +148,15 @@
     if (!finished) throw new Error("ai_error");
   }
 
+  // 저장된 대화를 실시간처럼 한 줄씩 (글 길이에 맞춰 잠깐씩 "생각 중")
+  async function replay(rec, onLine) {
+    for (const l of rec.lines) {
+      await wait(Math.min(2200, 700 + l.text.length * 6));
+      await onLine({ who: l.who, text: l.text });
+    }
+    await onLine({ done: true });
+  }
+
   // 미리보기 전용 예시 (실제 AI 응답 아님, 로컬에서만 동작)
   async function demo(topic, onLine) {
     const lines = [
@@ -157,7 +176,7 @@
   function addTopic(topic) {
     const p = document.createElement("p");
     p.className = "room-topic";
-    p.textContent = `주제 · ${topic}`;
+    p.textContent = topic;
     log.appendChild(p);
   }
 

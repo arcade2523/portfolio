@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1c30"/><stop offset="1" stop-color="#081320"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4fd1c5"/></marker></defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<text x="20" y="52" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="25" font-weight="800" fill="#f2f3f5">네이버 상품 일괄 수정</text>
+<rect x="20" y="112" width="136" height="158" rx="16" fill="#16212c" stroke="#2a3a4a" stroke-width="1.5"/>
+<text x="88" y="172" text-anchor="middle" font-size="40">📋</text>
+<text x="88" y="216" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="17" font-weight="700" fill="#f2f3f5">현재 정보 백업</text>
+<text x="88" y="242" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="12" fill="#a9b0b8">바꾸기 전 상태 저장</text>
+<line x1="159" y1="191.0" x2="172" y2="191.0" stroke="#4fd1c5" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="175" y="112" width="136" height="158" rx="16" fill="#16212c" stroke="#2a3a4a" stroke-width="1.5"/>
+<text x="243" y="172" text-anchor="middle" font-size="40">🔍</text>
+<text x="243" y="216" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="17" font-weight="700" fill="#f2f3f5">태그 검증</text>
+<text x="243" y="242" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="12" fill="#a9b0b8">태그사전 등록어만</text>
+<line x1="314" y1="191.0" x2="326" y2="191.0" stroke="#4fd1c5" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="329" y="112" width="136" height="158" rx="16" fill="#16212c" stroke="#2a3a4a" stroke-width="1.5"/>
+<text x="397" y="172" text-anchor="middle" font-size="40">⚖️</text>
+<text x="397" y="216" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="17" font-weight="700" fill="#f2f3f5">전후 비교</text>
+<text x="397" y="242" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="12" fill="#a9b0b8">사장 확인 후 진행</text>
+<line x1="468" y1="191.0" x2="481" y2="191.0" stroke="#4fd1c5" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="484" y="112" width="136" height="158" rx="16" fill="#123049" stroke="#4fd1c5" stroke-width="1.5"/>
+<text x="552" y="172" text-anchor="middle" font-size="40">✅</text>
+<text x="552" y="216" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="17" font-weight="700" fill="#f2f3f5">API로 반영</text>
+<text x="552" y="242" text-anchor="middle" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="12" fill="#a9b0b8">상품명·태그 일괄</text>
+<text x="20" y="330" font-family="Pretendard Variable, Malgun Gothic, sans-serif" font-size="15" fill="#4fd1c5">판매자 화면을 열지 않고 공식 커머스 API로 처리</text></svg>

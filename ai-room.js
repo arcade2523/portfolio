@@ -30,6 +30,24 @@
   const btn = form.querySelector("button");
   const log = root.querySelector(".room-log");
   const status = root.querySelector(".room-status");
+  const body = root.querySelector(".room-body");
+  const fab = document.getElementById("room-fab");
+  const closeBtn = root.querySelector(".room-close");
+
+  // 떠 있는 버튼 → 창 열기/닫기
+  function openRoom() {
+    root.hidden = false;
+    fab.setAttribute("aria-expanded", "true");
+    (input.disabled ? closeBtn : input).focus({ preventScroll: true });
+  }
+  function closeRoom() {
+    root.hidden = true;
+    fab.setAttribute("aria-expanded", "false");
+    fab.focus({ preventScroll: true });
+  }
+  fab.addEventListener("click", openRoom);
+  closeBtn.addEventListener("click", closeRoom);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !root.hidden) closeRoom(); });
 
   TOPICS.forEach((t) => {
     const b = document.createElement("button");
@@ -172,7 +190,7 @@
     return row;
   }
 
-  function scrollLog() { log.scrollTop = log.scrollHeight; }
+  function scrollLog() { body.scrollTop = body.scrollHeight; }
 
   function setBusy(on) {
     btn.disabled = on;

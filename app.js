@@ -62,6 +62,26 @@ function openPlayer(w) {
   close.focus();
 }
 
+// 작업 소개 글(works.json의 article)을 읽는 창
+function openArticle(w) {
+  const close = el("button", { class: "lb-close", "aria-label": "닫기", text: "✕" });
+  const body = el("div", { class: "art-body", tabindex: "0" }, [
+    el("span", { class: "cat", text: w.category }),
+    el("h2", { text: w.title }),
+    w.thumb ? el("img", { class: "art-thumb", src: w.thumb, alt: "" }) : null,
+    ...w.article.flatMap((s) => [el("h3", { text: s.h }), ...s.p.map((t) => el("p", { text: t }))]),
+  ]);
+  const box = el("div", { class: "lightbox art", role: "dialog", "aria-label": w.title }, [body, close]);
+  const shut = () => { box.remove(); document.body.style.overflow = ""; removeEventListener("keydown", onKey); };
+  const onKey = (e) => { if (e.key === "Escape") shut(); };
+  close.addEventListener("click", shut);
+  box.addEventListener("click", (e) => { if (e.target === box) shut(); });
+  addEventListener("keydown", onKey);
+  document.body.style.overflow = "hidden";
+  document.body.append(box);
+  body.focus();
+}
+
 function media(w) {
   const box = el("div", { class: "media" + (w.vertical ? " tall" : "") });
   const vid = youtubeId(w.youtube);
@@ -104,6 +124,12 @@ function media(w) {
   return box;
 }
 
+function readMore(w) {
+  const btn = el("button", { class: "read-more", type: "button", text: "자세히 보기 →" });
+  btn.addEventListener("click", () => openArticle(w));
+  return btn;
+}
+
 function card(w) {
   const links = (w.links || []).filter((l) => l.url);
   const vid = youtubeId(w.youtube);
@@ -117,6 +143,7 @@ function card(w) {
       el("span", { class: "cat", text: w.category }),
       el("h2", { text: w.title }),
       el("p", { class: "desc", text: w.desc }),
+      w.article ? readMore(w) : null,
       w.audio ? el("audio", { controls: "", preload: "none", src: w.audio }) : null,
       links.length
         ? el("div", { class: "links" },

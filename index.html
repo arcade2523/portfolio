@@ -7,7 +7,7 @@
   <meta name="description" content="제주 1인 크리에이터의 AI 영상·음악·스토리보드·웹·쇼핑몰 콘텐츠 작업물">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <header class="hero">
@@ -43,11 +43,26 @@
     <section class="grid" id="grid"></section>
   </main>
 
+  <section class="wrap room" id="ai-room" aria-labelledby="room-title">
+    <p class="eyebrow">AI MEETING ROOM</p>
+    <h2 id="room-title">AI 회의실</h2>
+    <p class="room-sub">서로 다른 회사의 AI 두 개가 고른 주제로 실시간 대화합니다. <span class="room-models">Claude (Anthropic) × Muse (Meta)</span></p>
+    <div class="room-chips"></div>
+    <form class="room-form">
+      <input type="text" maxlength="40" placeholder="직접 주제 적기 (2~40자)" aria-label="대화 주제">
+      <button type="submit">회의 시작</button>
+    </form>
+    <p class="room-status" role="status" aria-live="polite"></p>
+    <div class="room-log" hidden aria-live="polite"></div>
+    <p class="room-note">AI가 즉석에서 만든 대화라 틀린 내용이 있을 수 있습니다 · 하루 이용 횟수 제한</p>
+  </section>
+
   <footer class="wrap footer">
     <p>© <span id="year"></span> <span id="footer-name"></span></p>
   </footer>
 
   <script src="app.js?v=11"></script>
   <script src="mindmap.js?v=4"></script>
+  <script src="ai-room.js?v=1"></script>
 </body>
 </html>

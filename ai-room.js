@@ -93,7 +93,7 @@
 
   // 추천 주제는 미리 만들어 둔 대화(ai-room-saved.json)를 보여 줌 → 비용 0원
   let saved = null;
-  const savedReady = fetch("ai-room-saved.json?v=1")
+  const savedReady = fetch("ai-room-saved.json?v=2")
     .then((r) => (r.ok ? r.json() : []))
     .then((list) => { saved = Object.fromEntries(list.map((c) => [c.topic, c])); })
     .catch(() => { saved = {}; });

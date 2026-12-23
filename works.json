@@ -109,6 +109,16 @@
     },
     {
       "category": "쇼핑몰",
+      "title": "하늘에서 제주 은갈치까지",
+      "desc": "제주 상공에서 한라산을 넘어 은빛 바다, 은갈치까지 한 번에 이어지는 줌 쇼츠 (16초). 제주는 실제 위성사진과 고도 자료로 만든 3D 그래픽, 은갈치는 실사 사진, 나레이션은 AI. 위성사진: Contains modified Copernicus Sentinel data 2024",
+      "thumb": "files/thumb/galchi-zoom.jpg",
+      "video": "files/video/galchi-zoom.mp4",
+      "vertical": true,
+      "links": [],
+      "gen": true
+    },
+    {
+      "category": "쇼핑몰",
       "title": "제주 바다에서 식탁까지 · 간판 쇼츠",
       "desc": "AI로 만든 제주 바닷속 은갈치·옥돔·고등어가 실제 상품 사진으로 바뀌는 쇼핑몰 대표 쇼츠 (26초). 컷마다 실제 상품 사진에서 끝나도록 연출",
       "thumb": "files/thumb/sea-main.jpg",

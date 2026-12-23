@@ -49,6 +49,10 @@ figcaption b{display:block;color:var(--ink);font-size:19px}
 .ask li b{display:block;font-size:20px;line-height:1.45}
 
 .way{background:#e2eded}
+.lang{grid-column:1/-1;justify-self:center;display:flex;gap:4px;padding:5px;border-radius:12px;background:#fff}
+.lang button{min-height:46px;padding:0 22px;border:0;border-radius:8px;background:none;color:var(--ink);font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:#1f62d0;color:#fff}
+.lang button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .way .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
 .way video{width:100%;max-width:420px;aspect-ratio:9/16;border-radius:14px;margin:auto}
 .way ol{list-style:none;margin-top:28px}
@@ -141,10 +145,11 @@ small{display:block;margin-top:22px;font-size:15px;color:var(--soft)}
 </div></section>
 
 <section class="band way" id="way"><div class="in">
+  <div class="lang" role="group" aria-label="길 안내 언어"><button type="button" data-l="ko" aria-pressed="true">한국어</button><button type="button" data-l="zh" lang="zh-CN" aria-pressed="false">中文</button><button type="button" data-l="en" lang="en" aria-pressed="false">English</button></div>
   <video src="files/route.mp4" poster="files/route.jpg" controls muted loop playsinline preload="none" aria-label="제주공항에서 산지물식당까지 가는 길을 보여주는 3D 지도 영상"></video>
-  <div>
+  <div id="waytext">
     <h2>제주공항에서 산지물식당까지 <span style="white-space:nowrap">약 30분</span></h2>
-    <p>버스로 찾아오는 손님께 보여 드릴 3D 길 안내 영상입니다.</p>
+    <p>버스로 찾아오는 손님께 보여 드릴 3D 길 안내 영상입니다. 위 버튼으로 중국어와 영어를 볼 수 있습니다.</p>
     <ol>
       <li style="--c:#1f62d0"><b>제주국제공항3(용담, 시청) 정류장</b>버스 325 · 316 · 43-2번 승차, 환승 없음</li>
       <li style="--c:#c93a26;--s:dotted"><b>동문로터리, 동문시장 정류장 하차</b>식당 방향으로 이동, 도보 합계 11분</li>
@@ -163,6 +168,29 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&all.every(v=>v.paused)){way.play().catch(()=>{});io.disconnect()}},{threshold:.5});
   io.observe(way);
 }
+// 길 안내 언어 바꾸기: 영상과 옆 설명이 함께 바뀐다
+const box=document.getElementById('waytext'), btns=[...document.querySelectorAll('.lang button')];
+const step=(c,b,t,x='')=>`<li style="--c:${c}${x}"><b>${b}</b>${t}</li>`, BLUE='#1f62d0', RED='#c93a26', DOT=';--s:dotted';
+const T={
+  ko:{v:'files/route',lang:'ko',html:box.innerHTML},
+  zh:{v:'files/route-zh',lang:'zh-CN',html:`<h2>从济州机场到산지물 <span style="white-space:nowrap">约30分钟</span></h2><p>乘公交前往산지물 (SANJIMUL) 的路线。</p><ol>`
+    +step(BLUE,'济州国际机场3号站 제주국제공항3(용담, 시청)','乘坐公交 325 · 316 · 43-2路，无需换乘')
+    +step(RED,'东门市场站下车 동문로터리, 동문시장','往餐厅方向步行，步行共11分钟',DOT)
+    +step(RED,'산지물 SANJIMUL','제주시 임항로 26')
+    +`</ol><small>以2026年12月22日 KakaoMap 路线查询为准，时间可能因时段和班次而异。<br>地图数据 © OpenStreetMap contributors</small>`},
+  en:{v:'files/route-en',lang:'en',html:`<h2>Jeju Airport to Sanjimul, <span style="white-space:nowrap">about 30 min</span></h2><p>How to reach 산지물 (SANJIMUL) by bus.</p><ol>`
+    +step(BLUE,"Jeju Int'l Airport stop 3 제주국제공항3(용담, 시청)",'Take bus 325, 316 or 43-2, no transfer')
+    +step(RED,'Get off at Dongmun Market 동문로터리, 동문시장','Walk toward the restaurant, 11 min on foot in total',DOT)
+    +step(RED,'산지물 SANJIMUL','26 Imhang-ro, Jeju-si')
+    +`</ol><small>Based on KakaoMap directions, December 22, 2026. Times vary with traffic and bus schedules.<br>Map data © OpenStreetMap contributors</small>`}
+};
+for(const b of btns)b.addEventListener('click',()=>{
+  if(b.getAttribute('aria-pressed')==='true')return;
+  const t=T[b.dataset.l];
+  for(const o of btns)o.setAttribute('aria-pressed',o===b);
+  box.innerHTML=t.html; box.lang=t.lang;
+  way.poster=t.v+'.jpg'; way.src=t.v+'.mp4'; way.play().catch(()=>{});
+});
 }</script>
 </body>
 </html>

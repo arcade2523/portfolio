@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>산지물식당 홍보물 확인</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--wood:#23272d;--ink:#1d2024;--soft:#565b62;--line:#d9d9d6;--red:#a3341f;--gold:#ffd84f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.65 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+img,video{display:block;max-width:100%}
+h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+.band{padding:clamp(44px,6vw,80px) max(5vw,18px)}
+.in{max-width:1120px;margin:auto}
+h1,h2{text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.25;font-weight:900;letter-spacing:-.02em}
+h3{font-size:23px;line-height:1.35;font-weight:900;margin-top:40px}
+h2+p{margin-top:10px;color:var(--soft);max-width:38em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+.hero{background:var(--wood);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.hero>div{padding:clamp(28px,6vw,88px) max(5vw,18px);align-self:center}
+.hero>img{width:100%;height:100%;max-height:640px;object-fit:cover}
+.hero .sign{width:min(250px,56%);margin-bottom:22px}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.2;font-weight:900;letter-spacing:-.03em}
+.hero p{margin-top:16px;color:#dfe2e5}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+nav a{display:flex;align-items:center;min-height:48px;padding:0 18px;border-radius:8px;background:var(--gold);color:#1d2024;font-weight:700;text-decoration:none}
+
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:16px}
+.row video{width:100%;aspect-ratio:9/16;border-radius:12px;background:var(--wood)}
+figcaption{margin-top:10px;font-size:17px;line-height:1.5;color:var(--soft)}
+figcaption b{display:block;color:var(--ink);font-size:19px}
+
+.photos{background:#f1f0ec}
+.pics{display:grid;gap:10px;margin-top:16px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.pics img{width:100%;height:auto;border-radius:8px}
+.post{margin-top:16px;padding:18px 20px;background:#fff;border-radius:10px;white-space:pre-line;font-size:17px}
+.post b{display:block;color:var(--red)}
+
+.ask{background:var(--red);color:#fff}
+.ask h2+p{color:#ffe9e3}
+.ask ol{list-style:none;counter-reset:q;margin-top:24px}
+.ask li{counter-increment:q;display:grid;grid-template-columns:44px minmax(0,1fr);padding:18px 0;border-top:1px solid #ffffff55}
+.ask li::before{content:counter(q);font-weight:900;font-size:26px;line-height:1.3;color:var(--gold)}
+.ask li b{display:block;font-size:20px;line-height:1.45}
+
+.way{background:#e2eded}
+.way .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
+.way video{width:100%;max-width:420px;aspect-ratio:9/16;border-radius:14px;margin:auto}
+.way ol{list-style:none;margin-top:28px}
+.way li{position:relative;padding:0 0 24px 38px}
+.way li::before{content:"";position:absolute;left:2px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--c)}
+.way li:not(:last-child)::after{content:"";position:absolute;left:8px;top:26px;bottom:-8px;border-left:6px var(--s,solid) var(--c)}
+.way li b{display:block;font-size:20px;line-height:1.45}
+small{display:block;margin-top:22px;font-size:15px;color:var(--soft)}
+
+@media(max-width:760px){
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .hero>img{order:-1;height:auto;aspect-ratio:1/.86}
+ .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*max(5vw,18px));padding:0 max(5vw,18px) 10px;scroll-padding-inline:max(5vw,18px)}
+ .row figure{flex:0 0 74%;scroll-snap-align:start}
+ .pics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .way .in{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <img class="sign" src="files/sign.png?2" alt="산지물">
+    <h1>사장님, 홍보 영상과 사진 확인 부탁드립니다</h1>
+    <p>영상 6편과 사진 17장입니다. 네이버와 인스타그램에는 아직 올리지 않았습니다. 바꾸고 싶은 곳이 있으면 편하게 말씀해 주세요.</p>
+    <nav aria-label="바로 가기"><a href="#video">영상 6편</a><a href="#photo">사진 17장</a><a href="#ask">여쭤볼 것</a><a href="#way">오시는 길</a></nav>
+  </div>
+  <img src="files/hero.jpg" alt="위에서 내려다본 오분자기 뚝배기">
+</header>
+
+<main>
+<section class="band" id="video"><div class="in">
+  <h2>홍보 영상 6편</h2>
+  <p>메뉴마다 목소리와 자막이 다른 영상이 3편씩 있습니다. 누르면 소리와 함께 재생되고, 휴대폰에서는 옆으로 밀면 다음 영상이 나옵니다. 음식 장면은 모두 가게에서 찍은 실제 영상과 사진이고, 목소리는 AI 음성입니다.</p>
+  <h3>묵은지 고등어조림</h3>
+  <div class="row">
+    <figure><video src="files/jorim1.mp4" poster="files/jorim1.jpg" controls playsinline preload="none"></video><figcaption><b>할머니 목소리</b>제주말, 25초</figcaption></figure>
+    <figure><video src="files/jorim2.mp4" poster="files/jorim2.jpg" controls playsinline preload="none"></video><figcaption><b>20대 목소리</b>표준어, 24초</figcaption></figure>
+    <figure><video src="files/jorim3.mp4" poster="files/jorim3.jpg" controls playsinline preload="none"></video><figcaption><b>중국어 자막</b>20대 목소리, 24초</figcaption></figure>
+  </div>
+  <h3>오분자기 뚝배기</h3>
+  <div class="row">
+    <figure><video src="files/ttuk1.mp4" poster="files/ttuk1.jpg" controls playsinline preload="none"></video><figcaption><b>할머니 목소리</b>제주말, 24초</figcaption></figure>
+    <figure><video src="files/ttuk2.mp4" poster="files/ttuk2.jpg" controls playsinline preload="none"></video><figcaption><b>20대 목소리</b>표준어, 24초</figcaption></figure>
+    <figure><video src="files/ttuk3.mp4" poster="files/ttuk3.jpg" controls playsinline preload="none"></video><figcaption><b>중국어 자막</b>20대 목소리, 24초</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band photos" id="photo"><div class="in">
+  <h2>올릴 사진 17장과 문구</h2>
+  <p>네이버 플레이스 메뉴 사진 4장, 인스타그램 게시글 3개에 쓸 사진 13장입니다.</p>
+
+  <h3>네이버 플레이스 메뉴 사진</h3>
+  <div class="pics" style="--n:4"><img src="files/n1.jpg" alt="묵은지 고등어조림 대표 사진" loading="lazy" width="900" height="900"><img src="files/n2.jpg" alt="묵은지 고등어조림 예비 사진" loading="lazy" width="900" height="900"><img src="files/n3.jpg" alt="오분자기 뚝배기 대표 사진" loading="lazy" width="900" height="900"><img src="files/n4.jpg" alt="오분자기 뚝배기 예비 사진" loading="lazy" width="900" height="900"></div>
+  <p class="post"><b>묵은지 고등어조림</b>중(2인) 30,000원 / 대(3~4인) 40,000원
+묵은지와 고등어를 매콤하게 조린 메뉴. 공기밥 별도
+
+<b>오분자기 뚝배기</b>20,000원
+오분자기, 꽃게, 새우, 가리비가 들어간 해물 뚝배기</p>
+
+  <h3>인스타그램 1. 고등어조림</h3>
+  <div class="pics" style="--n:4"><img src="files/j1.jpg" alt="고등어조림" loading="lazy" width="900" height="1125"><img src="files/j2.jpg" alt="묵은지를 드는 모습" loading="lazy" width="900" height="1125"><img src="files/j3.jpg" alt="밥 위에 올린 고등어 한 점" loading="lazy" width="900" height="1125"><img src="files/j4.jpg" alt="고등어조림 한 상" loading="lazy" width="900" height="1125"></div>
+  <p class="post">밥 위에 묵은지, 그 위에 고등어 한 점.
+
+산지물 묵은지 고등어조림
+중(2인) 30,000원 · 대(3~4인) 40,000원
+공기밥 별도</p>
+
+  <h3>인스타그램 2. 오분자기 뚝배기</h3>
+  <div class="pics" style="--n:5"><img src="files/t1.jpg" alt="오분자기 뚝배기" loading="lazy" width="900" height="1125"><img src="files/t2.jpg" alt="오분자기를 드는 모습" loading="lazy" width="900" height="1125"><img src="files/t3.jpg" alt="새우를 드는 모습" loading="lazy" width="900" height="1125"><img src="files/t4.jpg" alt="가까이에서 본 해물" loading="lazy" width="900" height="1125"><img src="files/t5.jpg" alt="뚝배기 한 상" loading="lazy" width="900" height="1125"></div>
+  <p class="post">오분자기가 통째로 들어간 뚝배기.
+꽃게, 새우, 가리비까지 한 그릇에 담았습니다.
+
+산지물 오분자기 뚝배기 20,000원</p>
+
+  <h3>인스타그램 3. 가게 소개</h3>
+  <div class="pics" style="--n:4"><img src="files/g1.jpg" alt="가게 외관" loading="lazy" width="900" height="1125"><img src="files/g2.jpg" alt="가게 안" loading="lazy" width="900" height="1125"><img src="files/g3.jpg" alt="서부두 횟집거리" loading="lazy" width="900" height="1125"><img src="files/g4.jpg" alt="대표 메뉴 두 가지" loading="lazy" width="900" height="1125"></div>
+  <p class="post">2대째 이어가는 향토음식전문점, 산지물입니다.
+탑동 서부두 횟집거리에 있습니다.</p>
+  <small>인스타그램 게시글마다 주소(제주시 임항로 26), 전화번호(064-752-5599), 해시태그를 함께 넣습니다.</small>
+</div></section>
+
+<section class="band ask" id="ask"><div class="in">
+  <h2>사장님께 여쭤볼 것 2가지</h2>
+  <p>답을 주시면 맞게 고친 뒤에 올리겠습니다.</p>
+  <ol>
+    <li><div><b>「오분자기」 중국어 표현, 이대로 가도 될까요?</b>오분자기에 딱 맞는 중국어 표현을 찾지 못해 「작은 전복(小鲍鱼)」으로 번역해서 넣었습니다.</div></li>
+    <li><div><b>그 외에 영상에서 수정하고 싶은 곳을 알려주세요.</b>음악, 목소리, 화면에 들어간 글자 등 무엇이든 괜찮습니다.</div></li>
+  </ol>
+</div></section>
+
+<section class="band way" id="way"><div class="in">
+  <video src="files/route.mp4" poster="files/route.jpg" controls muted loop playsinline preload="none" aria-label="제주공항에서 산지물식당까지 가는 길을 보여주는 3D 지도 영상"></video>
+  <div>
+    <h2>제주공항에서 산지물식당까지 <span style="white-space:nowrap">약 30분</span></h2>
+    <p>버스로 찾아오는 손님께 보여 드릴 3D 길 안내 영상입니다.</p>
+    <ol>
+      <li style="--c:#1f62d0"><b>제주국제공항3(용담, 시청) 정류장</b>버스 325 · 316 · 43-2번 승차, 환승 없음</li>
+      <li style="--c:#c93a26;--s:dotted"><b>동문로터리, 동문시장 정류장 하차</b>식당 방향으로 이동, 도보 합계 11분</li>
+      <li style="--c:#c93a26"><b>산지물식당 본점</b>제주시 임항로 26</li>
+    </ol>
+    <small>2026년 12월 22일 카카오맵 길찾기 기준. 시간대와 배차에 따라 달라질 수 있습니다.<br>지도 자료 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></small>
+  </div>
+</div></section>
+</main>
+<script>{
+const all=[...document.querySelectorAll('video')], way=document.querySelector('.way video');
+// 하나를 재생하면 나머지는 멈춘다
+for(const v of all)v.addEventListener('play',()=>{for(const o of all)if(o!==v)o.pause()});
+// 길 안내 영상은 화면에 들어오면 소리 없이 한 번 자동 재생한다 (다른 영상을 보는 중이면 하지 않음)
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&all.every(v=>v.paused)){way.play().catch(()=>{});io.disconnect()}},{threshold:.5});
+  io.observe(way);
+}
+}</script>
+</body>
+</html>

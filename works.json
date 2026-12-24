@@ -325,7 +325,12 @@
       "title": "제주 짚라인 체험장 홈페이지",
       "desc": "제주 체험장 외주 홈페이지 시안. 실제 탑승 영상을 첫 화면에 크게 깔고, 탑승 방식·요금·자주 묻는 질문·오시는 길을 한 페이지에 정리 (제작 중)",
       "thumb": "files/thumb/zipline-site.jpg",
-      "links": []
+      "links": [
+        {
+          "label": "사이트 열기",
+          "url": "https://zipline-sian-7k3m.jeju-ai.workers.dev/b/"
+        }
+      ]
     },
     {
       "category": "웹",

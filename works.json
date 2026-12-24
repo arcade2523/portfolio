@@ -108,6 +108,82 @@
       "gen": true
     },
     {
+      "category": "영상",
+      "title": "산지물식당 · 두 메뉴를 한 번에",
+      "desc": "제주 서부두 산지물식당 홍보 쇼츠 (21초). 묵은지 고등어조림과 오분자기 뚝배기를 14컷의 빠른 편집으로 소개. 컷과 자막을 말하는 단어에 맞춤. 음식은 전부 실사, 나레이션은 AI",
+      "thumb": "files/thumb/sanjimul-fast.jpg",
+      "video": "files/video/sanjimul-fast.mp4",
+      "vertical": true,
+      "links": [],
+      "gen": true
+    },
+    {
+      "category": "영상",
+      "title": "산지물식당 · 공항에서 식탁까지",
+      "desc": "제주공항에서 식당까지 3D 지도로 이동한 뒤 실제 가게 문을 열고 들어가 뚝배기 앞에 도착하는 쇼츠 (22초). 3D 길 안내와 실사 촬영을 연결. 지도 자료 © OpenStreetMap contributors",
+      "thumb": "files/thumb/sanjimul-airport.jpg",
+      "video": "files/video/sanjimul-airport.mp4",
+      "vertical": true,
+      "links": [],
+      "gen": true
+    },
+    {
+      "category": "영상",
+      "title": "산지물식당 · 묵은지 고등어조림",
+      "desc": "같은 메뉴를 세 가지로 제작한 식당 쇼츠. 제주말 할머니 목소리(25초), 20대 목소리(24초), 중국인 관광객용 중국어 자막(24초). 음식은 전부 실사, 나레이션은 AI",
+      "thumb": "files/thumb/sanjimul-jorim.jpg",
+      "video": "files/video/sanjimul-jorim-halmae.mp4",
+      "vertical": true,
+      "links": [
+        {
+          "label": "20대 목소리",
+          "url": "https://jeju-ai.kr/files/video/sanjimul-jorim-20s.mp4"
+        },
+        {
+          "label": "중국어 자막",
+          "url": "https://jeju-ai.kr/files/video/sanjimul-jorim-zh.mp4"
+        }
+      ],
+      "gen": true
+    },
+    {
+      "category": "영상",
+      "title": "산지물식당 · 오분자기 뚝배기",
+      "desc": "해물 뚝배기 쇼츠 3종. 제주말 할머니 목소리, 20대 목소리, 중국어 자막 (각 24초). 음식은 전부 실사, 나레이션은 AI",
+      "thumb": "files/thumb/sanjimul-ttuk.jpg",
+      "video": "files/video/sanjimul-ttuk-halmae.mp4",
+      "vertical": true,
+      "links": [
+        {
+          "label": "20대 목소리",
+          "url": "https://jeju-ai.kr/files/video/sanjimul-ttuk-20s.mp4"
+        },
+        {
+          "label": "중국어 자막",
+          "url": "https://jeju-ai.kr/files/video/sanjimul-ttuk-zh.mp4"
+        }
+      ],
+      "gen": true
+    },
+    {
+      "category": "영상",
+      "title": "산지물식당 · 3D 길 안내",
+      "desc": "제주공항에서 버스를 타고 식당까지 가는 길을 보여주는 3D 지도 영상. 한국어·중국어·영어 3개 언어로 제작. 지도 자료 © OpenStreetMap contributors",
+      "thumb": "files/thumb/sanjimul-route.jpg",
+      "video": "files/video/sanjimul-route-ko.mp4",
+      "vertical": true,
+      "links": [
+        {
+          "label": "中文",
+          "url": "https://jeju-ai.kr/files/video/sanjimul-route-zh.mp4"
+        },
+        {
+          "label": "English",
+          "url": "https://jeju-ai.kr/files/video/sanjimul-route-en.mp4"
+        }
+      ]
+    },
+    {
       "category": "쇼핑몰",
       "title": "하늘에서 제주 은갈치까지",
       "desc": "제주 상공에서 한라산을 넘어 은빛 바다, 은갈치까지 한 번에 이어지는 줌 쇼츠 (16초). 제주는 실제 위성사진과 고도 자료로 만든 3D 그래픽, 은갈치는 실사 사진, 나레이션은 AI. 위성사진: Contains modified Copernicus Sentinel data 2024",

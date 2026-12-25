@@ -367,3 +367,9 @@ audio { width: 100%; height: 36px; margin-top: 4px; }
   .hero .contacts a { gap: 4px; }
   .hero .contacts img { width: 21px; height: 21px; }
 }
+/* 넓은 화면: 480px 글 칸 안에 연락처 네 개가 한 줄로 들어가는 크기 */
+@media (min-width: 901px) {
+  .hero .contacts { column-gap: 12px; }
+  .hero .contacts a { gap: 5px; font-size: 13px; }
+  .hero .contacts img { width: 20px; height: 20px; }
+}

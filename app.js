@@ -31,7 +31,7 @@ function renderProfile(p) {
 
   $("contacts").replaceChildren();   // 검색용으로 미리 적어 둔 연락처(build_seo.py)를 지우고 다시 그림
   for (const c of p.contacts) {
-    const inner = [c.icon && el("i", { "aria-hidden": "true", text: c.icon }), el("u", { text: c.label })];
+    const inner = [c.icon && el("img", { src: c.icon, alt: "", width: "24", height: "24" }), el("u", { text: c.label })];
     $("contacts").append(
       c.url
         ? el("a", c.url.startsWith("http")

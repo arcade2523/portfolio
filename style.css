@@ -319,7 +319,7 @@ audio { width: 100%; height: 36px; margin-top: 4px; }
 .hero .contacts { gap: 2px 22px; margin-top: 14px; }
 .hero .contacts a, .hero .contacts span { padding: 8px 0; color: #b4bac1; background: none; border: 0; }
 .hero .contacts a { display: inline-flex; align-items: center; gap: 7px; color: #dfe3e7; }
-.hero .contacts i { font-style: normal; font-size: 18px; line-height: 1; }
+.hero .contacts img { width: 26px; height: 26px; flex: none; }
 .hero .contacts u { text-decoration-color: #6b737d; text-underline-offset: 5px; }
 .hero .contacts a:hover { color: var(--accent); }
 .hero .contacts a:hover u { text-decoration-color: currentColor; }
@@ -360,5 +360,5 @@ audio { width: 100%; height: 36px; margin-top: 4px; }
 @media (max-width: 640px) {
   .hero .contacts { column-gap: 14px; }
   .hero .contacts a { gap: 4px; }
-  .hero .contacts i { font-size: 16px; }
+  .hero .contacts img { width: 21px; height: 21px; }
 }

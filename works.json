@@ -6,22 +6,22 @@
     "photo": "files/profile.jpg",
     "contacts": [
       {
-        "icon": "📧",
+        "icon": "files/icons/mail.svg",
         "label": "tobebetter32@gmail.com",
         "url": "mailto:tobebetter32@gmail.com"
       },
       {
-        "icon": "📞",
+        "icon": "files/icons/phone.svg",
         "label": "010-9561-9590",
         "url": "tel:010-9561-9590"
       },
       {
-        "icon": "🛒",
+        "icon": "files/icons/shop.svg",
         "label": "자사몰",
         "url": "https://unclefish.co.kr"
       },
       {
-        "icon": "📷",
+        "icon": "files/icons/insta.svg",
         "label": "인스타그램",
         "url": "https://www.instagram.com/no.1_unclefish/"
       }

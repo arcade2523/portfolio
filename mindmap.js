@@ -51,12 +51,21 @@
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = canvas.clientWidth; H = canvas.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const wide = W > 900;
-    cxs = wide ? W * 0.64 : W / 2;
+    const wide = matchMedia("(min-width: 901px)").matches;   // style.css의 글 폭 제한과 같은 기준
+    // 넓은 화면: 소개 글 오른쪽 끝부터 화면 끝까지의 빈칸 가운데에 놓음 (글과 겹치지 않게)
+    const intro = document.getElementById("intro");
+    const left = wide && intro ? intro.getBoundingClientRect().right - canvas.getBoundingClientRect().left + 16 : 0;
+    const room = W - left;
+    cxs = left + room / 2;
     // 휴대폰: 프로필 글 위쪽 빈칸 안에 들어가도록 맞춤
     const top = document.querySelector(".hero-content")?.offsetTop || H * 0.5;
     cys = wide ? H * 0.46 : Math.min(H * 0.34, top * 0.54);
-    scale = Math.max(0.55, Math.min(1.25, (wide ? Math.min(W * 0.6, H) : Math.min(W, H * 0.6, top * 1.15)) / 540));
+    scale = Math.max(0.55, Math.min(1.25, (wide ? H : Math.min(W, H * 0.6, top * 1.15)) / 540));
+    if (wide && N.length) {
+      // 한 바퀴 도는 동안 가장 멀리 나가는 공 + 이름표 절반(50px)이 빈칸 안에 들어오는 크기
+      const far = Math.min(500, Math.max(...N.map((n) => Math.hypot(n.x, n.z))));
+      scale = Math.max(0.55, Math.min(scale, (room / 2 - 50) / (far / Math.sqrt(1 - (far / 600) ** 2))));
+    }
   }
   addEventListener("resize", size);
 

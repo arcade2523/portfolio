@@ -101,7 +101,7 @@
   <!-- 검색정보 끝 -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
   <header class="hero">
@@ -222,21 +222,21 @@
   <!-- 업체 문의 (inquiry.js) -->
   <button type="button" class="iq-float" id="iq-float" hidden aria-label="업체 문의하기"><span>업체 </span>문의하기</button>
   <dialog class="iq" id="inquiry" aria-labelledby="iq-title">
-    <div class="iq-head"><h2 id="iq-title">업체 문의</h2><button type="button" id="iq-close" aria-label="닫기">✕</button></div>
+    <div class="iq-head"><div><h2 id="iq-title">업체 문의</h2><p><mark>무료 견적</mark></p></div><img src="files/icons/quote.svg" alt="" width="96" height="96"><button type="button" id="iq-close" aria-label="닫기">✕</button></div>
     <form id="iq-form">
       <label for="iq-shop">가게 이름</label>
-      <input id="iq-shop" name="shop" type="text" maxlength="40" required>
+      <input id="iq-shop" name="shop" type="text" maxlength="40" placeholder="익명">
       <fieldset><legend>필요한 일</legend><div class="iq-needs"><label><input type="checkbox" name="need" value="홍보 쇼츠"><span>홍보 쇼츠</span></label><label><input type="checkbox" name="need" value="홈페이지"><span>홈페이지</span></label><label><input type="checkbox" name="need" value="SNS 콘텐츠"><span>SNS 콘텐츠</span></label><label><input type="checkbox" name="need" value="AI 활용 지원"><span>AI 활용 지원</span></label><label><input type="checkbox" name="need" value="기타"><span>기타</span></label></div></fieldset>
       <label for="iq-memo">알리고 싶은 내용 (선택)</label>
       <textarea id="iq-memo" name="memo" rows="3" maxlength="300"></textarea>
-      <button type="submit" id="iq-send">문자로 보내기</button>
+      <button type="submit" id="iq-send">문자로 무료 견적 받기</button>
       <div class="iq-alt"><a href="tel:010-9561-9590">전화하기</a><button type="button" id="iq-copy">내용 복사</button></div>
       <p class="iq-note" id="iq-note" role="status"></p>
     </form>
   </dialog>
 
   <script src="app.js?v=17"></script>
-  <script src="inquiry.js?v=1"></script>
+  <script src="inquiry.js?v=2"></script>
   <script src="mindmap.js?v=5"></script>
   <script src="ai-room.js?v=6"></script>
   <script src="ask.js?v=1"></script>

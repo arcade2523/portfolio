@@ -105,7 +105,7 @@ page = f'''<!DOCTYPE html>
   {meta(T, D, PAGE)}
 {ld([BIZ, PERSON, faq_ld])}
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../style.css?v=21">
+  <link rel="stylesheet" href="../style.css?v=22">
   <link rel="stylesheet" href="../case.css?v=9">
   <link rel="stylesheet" href="page.css?v=1">
 </head>

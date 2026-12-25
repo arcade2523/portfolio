@@ -331,9 +331,12 @@ audio { width: 100%; height: 36px; margin-top: 4px; }
   color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 18px;
 }
 .iq::backdrop { background: rgba(5,7,9,.78); }
-.iq-head { display: flex; justify-content: space-between; align-items: center; }
-.iq h2 { font-size: 22px; }
-.iq-head button { width: 44px; height: 44px; margin: -8px -10px -8px 0; font-size: 18px; color: var(--sub); background: none; border: 0; cursor: pointer; }
+.iq-head { position: relative; display: flex; justify-content: space-between; align-items: center; margin: -24px -24px 20px; padding: 16px 60px 16px 24px; color: #10272a; background: #8fe6dc; }
+.iq h2 { font-size: 16px; line-height: 1.4; }
+.iq mark { display: inline-block; padding: 0 6px; margin-left: -6px; font-size: 38px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; color: inherit; background: linear-gradient(transparent 58%, #ffb3a6 58% 92%, transparent 92%); }
+.iq-head img { flex: none; margin: -4px 0; }
+.iq-head button { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; font-size: 18px; color: inherit; background: none; border: 0; cursor: pointer; }
+.iq ::placeholder { color: var(--text); opacity: .5; }
 .iq label, .iq legend { display: block; font-size: 14px; font-weight: 700; margin: 16px 0 6px; }
 .iq fieldset { border: 0; margin-top: 16px; }
 .iq legend { margin-top: 0; }

@@ -6,10 +6,6 @@
     "photo": "files/profile.jpg",
     "contacts": [
       {
-        "label": "가게 홍보 안내",
-        "url": "/shop-marketing/"
-      },
-      {
         "label": "✉ tobebetter32@gmail.com",
         "url": "mailto:tobebetter32@gmail.com"
       },

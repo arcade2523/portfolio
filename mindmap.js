@@ -53,8 +53,10 @@
     canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const wide = W > 900;
     cxs = wide ? W * 0.64 : W / 2;
-    cys = wide ? H * 0.46 : H * 0.34;
-    scale = Math.max(0.55, Math.min(1.25, (wide ? Math.min(W * 0.6, H) : Math.min(W, H * 0.6)) / 540));
+    // 휴대폰: 프로필 글 위쪽 빈칸 안에 들어가도록 맞춤
+    const top = document.querySelector(".hero-content")?.offsetTop || H * 0.5;
+    cys = wide ? H * 0.46 : Math.min(H * 0.34, top * 0.54);
+    scale = Math.max(0.55, Math.min(1.25, (wide ? Math.min(W * 0.6, H) : Math.min(W, H * 0.6, top * 1.15)) / 540));
   }
   addEventListener("resize", size);
 

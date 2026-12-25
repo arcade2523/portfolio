@@ -1,10 +1,14 @@
 {
   "profile": {
     "name": "김지한",
-    "tagline": "제주에서 일하는 1인 AI 크리에이터",
-    "intro": "제주에서 수산물 쇼핑몰을 운영하고, 게임 유튜브 채널을 만듭니다. 영상·음악·스토리보드·웹·쇼핑몰 콘텐츠를 AI 도구로 직접 기획하고 제작합니다.",
+    "tagline": "제주 AI 튜터 · 가게 홍보 쇼츠와 홈페이지 제작",
+    "intro": "제주의 가게와 업체가 AI를 실제 업무에 쓸 수 있도록 돕는 AI 튜터입니다. 업체를 맡아 매달 AI 활용을 지원하고, 가게 홍보 쇼츠와 홈페이지도 제작합니다. 제주 수산물 쇼핑몰과 게임 유튜브 채널도 직접 운영하고 있습니다.",
     "photo": "files/profile.jpg",
     "contacts": [
+      {
+        "label": "가게 홍보 안내",
+        "url": "/shop-marketing/"
+      },
       {
         "label": "✉ tobebetter32@gmail.com",
         "url": "mailto:tobebetter32@gmail.com"

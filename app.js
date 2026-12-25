@@ -21,7 +21,6 @@ function youtubeId(url) {
 }
 
 function renderProfile(p) {
-  document.title = `${p.name} · AI 작업물 포트폴리오`;
   $("name").textContent = p.name;
   $("tagline").textContent = p.tagline;
   $("intro").textContent = p.intro;
@@ -30,6 +29,7 @@ function renderProfile(p) {
   if (p.photo) $("photo").style.backgroundImage = `url("${p.photo}")`;
   else { $("photo").textContent = p.name.slice(0, 1); $("photo").classList.add("initial"); }
 
+  $("contacts").replaceChildren();   // 검색용으로 미리 적어 둔 연락처(build_seo.py)를 지우고 다시 그림
   for (const c of p.contacts) {
     $("contacts").append(
       c.url

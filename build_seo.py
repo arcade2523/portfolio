@@ -81,7 +81,7 @@ head = '<!-- 검색정보 시작 -->\n  ' + meta(HOME_T, HOME_D, SITE) + '\n' + 
 s, n = re.subn(r'<!-- 검색정보 시작 -->.*?<!-- 검색정보 끝 -->', lambda m: head, s, flags=re.S); assert n == 1
 parts = {
  'name': e(P['name']), 'tagline': e(P['tagline']), 'intro': e(P['intro']),
- 'contacts': ''.join(f'<a href="{e(c["url"])}">{e(c["label"])}</a>' for c in P['contacts'] if c['url'].startswith(('/', 'tel:', 'http'))),
+ 'contacts': ''.join(f'<a href="{e(c["url"])}"><i aria-hidden="true">{c.get("icon", "")}</i><u>{e(c["label"])}</u></a>' for c in P['contacts'] if c['url'].startswith(('/', 'tel:', 'http'))),
  'works': '\n'.join(map(work, data['works'])),
 }
 for k, v in parts.items():
@@ -105,7 +105,7 @@ page = f'''<!DOCTYPE html>
   {meta(T, D, PAGE)}
 {ld([BIZ, PERSON, faq_ld])}
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../style.css?v=19">
+  <link rel="stylesheet" href="../style.css?v=20">
   <link rel="stylesheet" href="../case.css?v=9">
   <link rel="stylesheet" href="page.css?v=1">
 </head>

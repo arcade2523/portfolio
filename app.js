@@ -31,11 +31,12 @@ function renderProfile(p) {
 
   $("contacts").replaceChildren();   // 검색용으로 미리 적어 둔 연락처(build_seo.py)를 지우고 다시 그림
   for (const c of p.contacts) {
+    const inner = [c.icon && el("i", { "aria-hidden": "true", text: c.icon }), el("u", { text: c.label })];
     $("contacts").append(
       c.url
         ? el("a", c.url.startsWith("http")
-            ? { href: c.url, target: "_blank", rel: "noopener", text: c.label }
-            : { href: c.url, text: c.label })   // 메일·전화는 같은 창에서 앱으로 연결
+            ? { href: c.url, target: "_blank", rel: "noopener" }
+            : { href: c.url }, inner)   // 메일·전화는 같은 창에서 앱으로 연결
         : el("span", { text: `${c.label} (준비 중)` })
     );
   }

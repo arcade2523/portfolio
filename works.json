@@ -6,18 +6,22 @@
     "photo": "files/profile.jpg",
     "contacts": [
       {
-        "label": "✉ tobebetter32@gmail.com",
+        "icon": "📧",
+        "label": "tobebetter32@gmail.com",
         "url": "mailto:tobebetter32@gmail.com"
       },
       {
-        "label": "☎ 010-9561-9590",
+        "icon": "📞",
+        "label": "010-9561-9590",
         "url": "tel:010-9561-9590"
       },
       {
+        "icon": "🛒",
         "label": "자사몰",
         "url": "https://unclefish.co.kr"
       },
       {
+        "icon": "📷",
         "label": "인스타그램",
         "url": "https://www.instagram.com/no.1_unclefish/"
       }

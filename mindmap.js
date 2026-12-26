@@ -46,7 +46,7 @@
     }
   }
 
-  let W, H, dpr, scale = 1, cxs, cys;
+  let W, H, dpr, scale = 1, kx = 1, ky = 1, cxs, cys;   // scale = 공 크기, kx·ky = 가로·세로로 퍼지는 정도
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = canvas.clientWidth; H = canvas.clientHeight;
@@ -57,17 +57,29 @@
     const left = wide && intro ? intro.getBoundingClientRect().right - canvas.getBoundingClientRect().left + 16 : 0;
     const room = W - left;
     cxs = left + room / 2;
-    // 휴대폰: 프로필 글 위쪽 빈칸 안에 들어가도록 맞춤
-    const top = document.querySelector(".hero-content")?.offsetTop || H * 0.5;
-    cys = wide ? H * 0.46 : Math.min(H * 0.34, top * 0.54);
-    scale = Math.max(0.55, Math.min(1.25, (wide ? H : Math.min(W, H * 0.6, top * 1.15)) / 540));
+    cys = H * 0.46;
+    scale = Math.max(0.55, Math.min(1.25, H / 540));
     if (wide && N.length) {
       // 한 바퀴 도는 동안 가장 멀리 나가는 공 + 이름표 절반(50px)이 빈칸 안에 들어오는 크기
       const far = Math.min(500, Math.max(...N.map((n) => Math.hypot(n.x, n.z))));
       scale = Math.max(0.55, Math.min(scale, (room / 2 - 50) / (far / Math.sqrt(1 - (far / 600) ** 2))));
     }
+    kx = ky = scale;
+    if (!wide && N.length) {
+      // 휴대폰·태블릿: 안내 문구(위 40px)와 프로필 글 사이 빈칸(style.css의 .stage padding-top) 안에만 놓음.
+      // 어느 쪽으로 돌려도 공과 이름표가 빈칸을 벗어나지 않게 가로·세로를 따로 맞춤
+      const top = 40, bottom = document.querySelector(".hero-content").offsetTop - 12;
+      const far = Math.min(500, Math.max(...N.map((n) => Math.hypot(n.x, n.y, n.z)))) + 3;
+      const reach = far / Math.sqrt(1 - (far / 600) ** 2);
+      cys = (top + bottom - 12) / 2;
+      kx = Math.min(1.1, (W / 2 - 34) / reach);
+      ky = Math.min(1.1, ((bottom - top) / 2 - 16) / reach);
+      scale = Math.max(0.5, Math.min(1, (kx + ky) / 2));
+    }
   }
   addEventListener("resize", size);
+  // 글꼴이 늦게 뜨거나 글자 크기 설정이 커서 글 높이가 달라지면 다시 맞춤
+  new ResizeObserver(size).observe(canvas);
 
   const R = (n) => (n.lv === 0 ? 24 : n.lv === 1 ? 17 : 9);
   const rgba = (h, a) => { const v = parseInt(h.slice(1), 16); return `rgba(${v >> 16},${(v >> 8) & 255},${v & 255},${a})`; };
@@ -104,8 +116,8 @@
     const x = n.x, y = n.y + b, z = n.z;
     const cy = Math.cos(ay), sy = Math.sin(ay), x1 = x * cy - z * sy, z1 = x * sy + z * cy;
     const cx = Math.cos(ax), sx = Math.sin(ax), y1 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
-    const s = 600 / (600 + z2) * scale;
-    return { n, sx: cxs + x1 * s, sy: cys + y1 * s, s, z: z2 };
+    const s = 600 / (600 + z2);
+    return { n, sx: cxs + x1 * s * kx, sy: cys + y1 * s * ky, s: s * scale, z: z2 };
   }
   function ball(x, y, r, col, a, pts) {
     const ca = Math.cos(a), sa = Math.sin(a);
@@ -142,12 +154,24 @@
         ctx.globalAlpha = 1; ctx.strokeStyle = n === selected ? "#ffffff" : "rgba(255,255,255,.5)"; ctx.lineWidth = n === selected ? 1.5 : 1;
         ctx.beginPath(); ctx.arc(p.sx, p.sy, r + 5, 0, 7); ctx.stroke();
       }
+    }
+    // 이름표: 앞쪽 공부터 자리를 잡고, 이미 놓인 이름표와 겹치면 서서히 숨김
+    const placed = [];
+    const rank = (p) => (p.n === selected || p.n === hover ? -1e6 : 0) + p.n.lv * 1e3 + p.z - (p.n.tag > .5 ? 60 : 0);
+    for (const p of [...proj].sort((a, b) => rank(a) - rank(b))) {
+      const n = p.n, r = R(n) * p.s * Math.min(1, (t - n.born) / 600), dep = Math.max(.35, Math.min(1, p.s / scale));
       // 좁은 화면에서는 세부 꼭지 이름을 숨기고, 그 큰 공(또는 꼭지 자신)을 눌렀을 때만 보여줌
       if (W < 640 && n.lv >= 2 && !(selected && (selected === n || selected.id === n.parent))) continue;
       ctx.globalAlpha = Math.max(.5, dep);
       ctx.font = (n.lv <= 1 ? "600 13px" : "12px") + ' "Pretendard Variable", Pretendard, sans-serif';
       ctx.textAlign = "center";
       const w = ctx.measureText(n.label).width;
+      const x0 = p.sx - w / 2 - 4, y0 = p.sy + r + 3;
+      const free = !placed.some((q) => x0 < q[0] + q[2] && q[0] < x0 + w + 8 && y0 < q[1] + 18 && q[1] < y0 + 18);
+      if (free) placed.push([x0, y0, w + 8]);
+      n.tag = free ? Math.min(1, (n.tag ?? 1) + .08) : Math.max(0, (n.tag ?? 0) - .16);
+      if (!n.tag) continue;
+      ctx.globalAlpha *= n.tag;
       ctx.fillStyle = "rgba(14,15,17,.75)"; ctx.fillRect(p.sx - w / 2 - 4, p.sy + r + 3, w + 8, 17);
       ctx.fillStyle = n.lv <= 1 ? "#f2f3f5" : "#b8bec7"; ctx.fillText(n.label, p.sx, p.sy + r + 16);
     }

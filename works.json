@@ -89,6 +89,7 @@
   },
   "categories": [
     "영상",
+    "메뉴판",
     "음악",
     "스토리보드",
     "웹",
@@ -184,6 +185,22 @@
         {
           "label": "English",
           "url": "https://jeju-ai.kr/files/video/sanjimul-route-en.mp4"
+        }
+      ]
+    },
+    {
+      "category": "메뉴판",
+      "title": "종이 메뉴판과 외국인 QR 메뉴판",
+      "desc": "산지물식당 메뉴로 만든 시안. 메뉴를 15가지로 간추린 A4 메뉴판과 테이블용 QR 카드, 영어·중국어·일본어 휴대폰 메뉴판입니다. 손님이 메뉴를 고르면 직원에게 보여줄 한국어 주문서가 나옵니다. 음식 사진은 전부 실사",
+      "thumb": "files/thumb/sanjimul-menu.jpg",
+      "links": [
+        {
+          "label": "메뉴판 작업 보기",
+          "url": "menupan/"
+        },
+        {
+          "label": "QR 메뉴판 써보기",
+          "url": "menu/"
         }
       ]
     },

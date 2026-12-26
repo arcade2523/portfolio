@@ -131,7 +131,7 @@ open('shop-marketing/index.html', 'w', encoding='utf-8', newline='\n').write(pag
 
 today = datetime.date.today().isoformat()
 open('robots.txt', 'w', newline='\n').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
-urls = ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in (SITE, PAGE, SITE + 'hongyeol.html'))
+urls = ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in (SITE, PAGE, SITE + 'menupan/', SITE + 'hongyeol.html'))
 open('sitemap.xml', 'w', newline='\n').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
 llms = f'# JEJU-AI\n\n> {LEAD}\n\n## 맡는 일\n' + ''.join(f'- {n}: {d}\n' for n, d in SERVICES)
 llms += '\n## 제주 작업 사례\n' + ''.join(f'- {t} ({who}): {d}\n' for t, who, d, *_ in CASES)

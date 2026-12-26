@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>산지물 외국인 QR 메뉴판</title>
+<meta name="claude:search" content="A phone menu for Sanjimul, a Jeju seafood restaurant, in English, Chinese and Japanese. Guests tap dishes and get a large Korean order slip to show staff. White page with real dish photos. Sample QR menu, multilingual menu board.">
+<style>
+:root{--ink:#1d1a17;--mut:#665e56;--ln:#e6e1db;--red:#b3261a}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#fff;color:var(--ink);font:16px/1.45 system-ui,"Noto Sans KR","Noto Sans SC","Noto Sans JP",sans-serif;padding-bottom:100px;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:600px;margin:auto;padding-inline:20px}
+header{position:relative;overflow:hidden}header .w{height:210px;padding-top:28px;position:relative}
+header .s{width:150px;display:block}header p{margin-top:14px;max-width:150px;color:var(--mut);font-size:15px}
+header .d{position:absolute;width:290px;right:-90px;top:-62px}
+#lang{position:sticky;top:0;background:#fff;z-index:2;border-bottom:2px solid var(--ink)}#lang .w{display:flex}
+#lang button{flex:1;min-height:50px;font-weight:600;color:var(--mut)}#lang button[aria-pressed=true]{color:#fff;background:var(--ink)}
+#how{padding:18px 0 0;font-weight:600}
+h2{font-size:22px;color:var(--red);margin:32px 0 2px;line-height:1.25}h2+p{color:var(--mut);font-size:15px}
+.i{padding:16px 0;border-bottom:1px solid var(--ln)}.i>img{width:190px;display:block;margin:0 auto 12px}
+h3{font-size:18px;line-height:1.3}.k,.x{color:var(--mut);font-size:15px}.x b{color:var(--red);font-weight:600}
+.o{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.o>span{font-weight:600;font-variant-numeric:tabular-nums}
+.q{display:flex;align-items:center}.q button{width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;font-size:22px;line-height:1}.q output{width:40px;text-align:center;font-weight:700}
+#note{margin:26px 0;color:var(--mut);font-size:14px}
+#bar{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--ln);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+#bar button{width:100%;min-height:54px;background:var(--red);color:#fff;border-radius:12px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;padding:0 20px}
+dialog{border:0;padding:0;width:100%;max-width:600px;height:100%;max-height:100%;margin:auto;background:#fff;color:var(--ink)}dialog .w{padding-block:26px}
+dialog h4{font-size:30px}table{width:100%;border-collapse:collapse;margin:14px 0;font-size:23px;font-weight:700}td{border-bottom:1px solid var(--ln);padding:12px 0;vertical-align:top}td:last-child{text-align:right;white-space:nowrap;color:var(--red)}
+small{display:block;font-size:14px;font-weight:400;color:var(--mut)}#say div{font-size:22px;font-weight:700;padding:4px 0}
+#ask{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}#ask button,.b button{min-height:46px;border:1.5px solid var(--ink);border-radius:10px;padding:4px 14px}#ask button[aria-pressed=true]{background:var(--ink);color:#fff}
+.b{display:flex;gap:10px}.b button{flex:1;font-weight:600}#back{background:var(--ink);color:#fff}
+</style></head><body>
+<header><div class="w"><img class="s" src="sign-dark.png" alt="산지물"><p id="sub"></p><img class="d" src="jorim.webp" alt=""></div></header>
+<nav id="lang"><div class="w"><button data-l="en">English</button><button data-l="zh" lang="zh-CN">中文</button><button data-l="ja" lang="ja">日本語</button></div></nav>
+<main class="w"><p id="how"></p><div id="list"></div><p id="note"></p></main>
+<div id="bar"><div class="w"><button id="open"><span id="ol"></span><span id="sum"></span></button></div></div>
+<dialog id="dlg" aria-label="주문"><div class="w"><h4 lang="ko">주문할게요</h4><small id="ds"></small><table lang="ko"><tbody id="rows"></tbody></table><div id="say" lang="ko"></div><small id="al"></small><div id="ask"></div><div class="b"><button id="clr"></button><button id="back"></button></div></div></dialog>
+<script>
+const U={en:{sub:'Local Jeju seafood, near Tapdong',how:'Tap + to choose, then show the Korean order to our staff.',open:'Show order to staff',ds:'Show this screen to the staff',al:'Add a request',clr:'Clear',back:'Back to menu',none:'Nothing selected yet',note:'Sample menu. Please confirm prices and ingredients with the staff.',t:{s:'Spicy',r:'Raw seafood',p:'Contains pork'},z:{1:'1 serving',m:'Medium, for 2',l:'Large, for 3–4',x:'1 plate',f:'1 fish'}},
+zh:{sub:'济州塔洞附近的本地海鲜餐厅',how:'点 + 选菜，然后把韩文点单给店员看。',open:'给店员看点单',ds:'请把此画面给店员看',al:'添加要求',clr:'清空',back:'返回菜单',none:'还没有选菜',note:'菜单样稿。价格和食材请向店员确认。',t:{s:'辣',r:'生海鲜',p:'含猪肉'},z:{1:'1人份',m:'中份 2人',l:'大份 3~4人',x:'1份',f:'1条'}},
+ja:{sub:'済州・塔洞近くの郷土海鮮料理店',how:'+ で選び、韓国語の注文画面を店員にお見せください。',open:'注文を店員に見せる',ds:'この画面を店員にお見せください',al:'リクエストを追加',clr:'すべて消す',back:'メニューに戻る',none:'まだ選ばれていません',note:'メニューのサンプルです。価格と食材は店員にご確認ください。',t:{s:'辛い',r:'生の海鮮',p:'豚肉入り'},z:{1:'1人前',m:'中 2人用',l:'大 3~4人用',x:'1皿',f:'1尾'}}};
+const K={1:'1인분',m:'중 (2인)',l:'대 (3~4인)',x:'1개',f:'1마리'};
+const M=[
+{h:{en:['Signature dishes',''],zh:['招牌菜',''],ja:['看板メニュー','']},d:[
+['묵은지 고등어조림','s',{m:30000,l:40000},['Mackerel braised with aged kimchi','Rice is ordered separately'],['陈年泡菜炖青花鱼','米饭另点'],['熟成キムチとサバの煮付け','ご飯は別注文です'],'jorim'],
+['오분자기 뚝배기','',{1:20000},['Small abalone seafood hot pot','With crab, shrimp and scallop'],['小鲍鱼海鲜砂锅','配螃蟹、虾和扇贝'],['トコブシの海鮮トゥッペギ','カニ、エビ、ホタテ入りの石鍋'],'ttuk']]},
+{h:{en:['Braised fish','Rice is ordered separately'],zh:['炖鱼','米饭另点'],ja:['魚の煮付け','ご飯は別注文です']},d:[
+['갈치조림','s',{m:45000,l:85000},['Braised hairtail','Long silver fish with soft white flesh'],['辣炖带鱼','肉质细嫩的银带鱼'],['太刀魚の辛煮','身のやわらかい白身魚']],
+['우럭조림','s',{m:40000,l:60000},['Braised rockfish','Firm white fish'],['辣炖石斑鲉','肉质紧实的白身鱼'],['クロソイの辛煮','身の締まった白身魚']]]},
+{h:{en:['Grilled fish','Rice is ordered separately'],zh:['烤鱼','米饭另点'],ja:['焼き魚','ご飯は別注文です']},d:[
+['갈치구이','',{f:45000},['Grilled hairtail','One whole fish'],['烤带鱼','整条'],['太刀魚の塩焼き','1尾']],
+['옥돔구이','',{x:30000},['Grilled tilefish','Delicate white fish'],['烤方头鱼','细嫩的白身鱼'],['アマダイの焼き物','上品な白身魚']],
+['고등어구이','',{x:20000},['Grilled mackerel','Rich and savory'],['烤青花鱼','油脂丰富'],['サバの塩焼き','脂ののった味わい']]]},
+{h:{en:['Mulhoe','Cold raw-seafood soup with vegetables'],zh:['水拌生鱼片','加蔬菜的冷汤生海鲜'],ja:['ムルフェ','野菜入りの冷たい刺身スープ']},d:[
+['모듬물회','r',{1:20000},['Assorted mulhoe','Several kinds of seafood'],['什锦水拌生鱼片','多种海鲜'],['盛り合わせムルフェ','いろいろな海鮮']],
+['한치물회','r',{1:15000},['Squid mulhoe','Tender hanchi squid'],['枪乌贼水拌生鱼片','肉质柔嫩'],['ヤリイカのムルフェ','やわらかいイカ']],
+['전복물회','r',{1:15000},['Abalone mulhoe','Firm, crunchy abalone'],['鲍鱼水拌生鱼片','口感爽脆'],['アワビのムルフェ','コリコリした食感']]]},
+{h:{en:['Soups','Good for one person'],zh:['汤类','适合一个人吃'],ja:['スープ','おひとり様にもどうぞ']},d:[
+['전복 뚝배기','',{1:17000},['Abalone hot pot','Seafood soup in a stone bowl'],['鲍鱼砂锅','石锅海鲜汤'],['アワビのトゥッペギ','石鍋の海鮮スープ']],
+['갈치국','',{1:20000},['Hairtail soup','Jeju-style fish soup'],['带鱼汤','济州式鱼汤'],['太刀魚のスープ','済州式の魚スープ']],
+['성게미역국','',{1:16000},['Sea urchin seaweed soup','With sea urchin roe'],['海胆海带汤','加海胆'],['ウニわかめスープ','ウニ入り']],
+['고사리육개장','p',{1:10000},['Bracken and pork soup','Thick Jeju-style soup'],['蕨菜猪肉汤','济州式浓汤'],['わらびと豚肉のスープ','とろみのある済州料理']],
+['몸국','p',{1:10000},['Gulfweed and pork soup','Seaweed in rich pork broth'],['马尾藻猪肉汤','浓郁的猪肉海藻汤'],['ホンダワラと豚肉のスープ','海藻入りの豚スープ']]]}];
+const A=[['덜 맵게 해주세요','Less spicy','少辣','辛さ控えめ'],['새우·게 알레르기가 있어요','Allergic to shrimp and crab','对虾蟹过敏','エビ・カニアレルギー'],['조개·전복 알레르기가 있어요','Allergic to shellfish and abalone','对贝类和鲍鱼过敏','貝・アワビアレルギー'],['돼지고기를 못 먹어요','No pork','不吃猪肉','豚肉が食べられません'],['공기밥 주세요','Rice, please','请给米饭','ご飯をください'],['물 주세요','Water, please','请给水','お水をください']];
+const $=i=>document.getElementById(i),L=['en','zh','ja'],won=n=>'₩'+n.toLocaleString('en-US'),nl=(navigator.language||'').slice(0,2);
+let l=L.includes(nl)?nl:'en',c={},a=[];const n=()=>3+L.indexOf(l);
+function menu(){const u=U[l];document.documentElement.lang=l=='zh'?'zh-CN':l;
+ for(const[k,v]of Object.entries({sub:u.sub,how:u.how,note:u.note,ol:u.open,ds:u.ds,al:u.al,clr:u.clr,back:u.back}))$(k).textContent=v;
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
+ $('list').innerHTML=M.map((s,i)=>`<section><h2>${s.h[l][0]}</h2>${s.h[l][1]?`<p>${s.h[l][1]}</p>`:''}${s.d.map((d,j)=>`<div class="i">${d[6]?`<img src="${d[6]}.webp" alt="">`:''}<h3>${d[n()][0]}</h3><div class="k" lang="ko">${d[0]}</div><p class="x">${d[1]?`<b>${u.t[d[1]]}</b> · `:''}${d[n()][1]}</p>${Object.entries(d[2]).map(([z,p])=>{const k=[i,j,z].join('-');return`<div class="o"><span>${u.z[z]} · ${won(p)}</span><div class="q"><button data-k="${k}" data-n="-1" aria-label="− ${d[n()][0]}">−</button><output id="q${k}">${c[k]||0}</output><button data-k="${k}" data-n="1" aria-label="+ ${d[n()][0]}">+</button></div></div>`}).join('')}</div>`).join('')}</section>`).join('');tot()}
+const pick=()=>Object.entries(c).filter(e=>e[1]).map(([k,q])=>{const[i,j,z]=k.split('-'),d=M[i].d[j];return{d,z,q,p:d[2][z]}});
+function tot(){const p=pick();$('sum').textContent=p.length?won(p.reduce((s,o)=>s+o.q*o.p,0)):''}
+function slip(){const p=pick();$('rows').innerHTML=p.length?p.map(o=>`<tr><td>${o.d[0]}<small>${K[o.z]} · ${o.d[n()][0]}</small></td><td>${o.q}개</td></tr>`).join(''):`<tr><td colspan="2"><small>${U[l].none}</small></td></tr>`;
+ $('say').innerHTML=a.map(i=>`<div>${A[i][0]}</div>`).join('');$('ask').innerHTML=A.map((q,i)=>`<button data-a="${i}" aria-pressed="${a.includes(i)}">${q[n()-2]}</button>`).join('')}
+$('lang').onclick=e=>{const b=e.target.closest('button');if(b){l=b.dataset.l;menu()}};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;c[k]=Math.max(0,(c[k]||0)+ +b.dataset.n);$('q'+k).textContent=c[k];tot()};
+$('open').onclick=()=>{slip();$('dlg').showModal();$('dlg').scrollTop=0};$('back').onclick=()=>$('dlg').close();
+$('clr').onclick=()=>{c={};a=[];menu();slip()};
+$('ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.a;a=a.includes(i)?a.filter(x=>x!=i):[...a,i];slip()};
+menu();
+</script></body></html>

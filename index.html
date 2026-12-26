@@ -105,6 +105,8 @@
 </head>
 <body>
   <header class="hero">
+   <!-- 화면이 짧은 휴대폰은 프로필을 위에, 마인드맵을 아래에 (주소창이 접힐 때 배치가 바뀌지 않게 처음 한 번만 정함) -->
+   <script>if (innerWidth <= 640 && innerHeight < 700) document.querySelector(".hero").classList.add("short");</script>
    <div class="stage">
     <canvas id="mindmap" aria-label="지금 하고 있는 일을 주제별 공으로 연결한 3D 마인드맵. 드래그하면 돌아가고, 공을 누르면 가지를 추가할 수 있습니다."></canvas>
     <p class="mm-hint">드래그: 회전 · 공 누르기: 가지 추가</p>

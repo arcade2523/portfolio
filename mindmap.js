@@ -68,7 +68,9 @@
     if (!wide && N.length) {
       // 휴대폰·태블릿: 안내 문구(위 40px)와 프로필 글 사이 빈칸(style.css의 .stage padding-top) 안에만 놓음.
       // 어느 쪽으로 돌려도 공과 이름표가 빈칸을 벗어나지 않게 가로·세로를 따로 맞춤
-      const top = 40, bottom = document.querySelector(".hero-content").offsetTop - 12;
+      // 짧은 휴대폰(.hero.short)은 프로필 글 아래쪽 빈칸을 씀
+      const short = !!document.querySelector(".hero.short");
+      const top = short ? H - 325 : 40, bottom = short ? H - 85 : document.querySelector(".hero-content").offsetTop - 12;
       const far = Math.min(500, Math.max(...N.map((n) => Math.hypot(n.x, n.y, n.z)))) + 3;
       const reach = far / Math.sqrt(1 - (far / 600) ** 2);
       cys = (top + bottom - 12) / 2;

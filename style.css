@@ -87,8 +87,11 @@ h1 { font-size: clamp(24px, 6vw, 36px); font-weight: 800; line-height: 1.25; }
 .intro { margin-top: 22px; max-width: 680px; font-size: 16px; color: #d4d7db; }
 /* 휴대폰·태블릿: 마인드맵 자리를 글 위에 따로 비워 두고, 화면이 짧거나 글자가 크면 첫 화면이 아래로 늘어남 */
 @media (max-width: 900px) {
-  .stage { height: auto; min-height: 100vh; min-height: 100svh; padding-top: 230px; }
+  .stage { height: auto; min-height: 100vh; min-height: 100svh; padding-top: 280px; }
   .stage::after { display: none; }
+  .hero.short .stage { justify-content: flex-start; padding: 28px 0 360px; }
+  .hero.short .mm-hint { top: auto; bottom: 330px; }
+  .hero.short .mm-panel { top: auto; bottom: 230px; }
 }
 /* 넓은 화면: 글은 왼쪽 칸에만, 마인드맵은 오른쪽 빈칸에 (위치 계산은 mindmap.js size) */
 @media (min-width: 901px) { .hero-content > * { max-width: 480px; } }

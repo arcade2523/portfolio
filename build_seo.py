@@ -24,6 +24,7 @@ SERVICES = [
 ]
 CASES = [
  ('홍열이네 크리스마스 산타 쇼츠 4부작', '제주 매운요리 전문점', '소리 없는 촬영본 약 3분을 받아 약 30초짜리 코믹 쇼츠 4편으로 만들었습니다.', '../hongyeol.html', '제작 과정 보기'),
+ ('산지물식당 홈페이지', '제주 서부두 식당', '메뉴와 가격, 예약 전화, 공항과 주차장에서 오는 길을 한 페이지에 정리하고 한국어·영어·중국어·일본어로 만들었습니다.', 'https://sanjimul.com', '홈페이지 보기', 'files/thumb/sanjimul-site-tall.jpg'),
  ('산지물식당 · 두 메뉴를 한 번에', '제주 서부두 식당', '묵은지 고등어조림과 오분자기 뚝배기를 21초 안에 소개합니다. 음식은 전부 실사입니다.', '../files/video/sanjimul-fast.mp4', '영상 보기'),
  ('산지물식당 · 3D 길 안내', '제주 서부두 식당', '제주공항에서 식당까지 버스로 가는 길을 한국어·중국어·영어로 안내합니다.', '../files/video/sanjimul-route-ko.mp4', '영상 보기'),
  ('제주 짚라인 체험장 홈페이지', '제주 체험장 (제작 중)', '탑승 방식, 요금, 자주 묻는 질문, 오시는 길을 한 페이지에 정리한 시안입니다.', None, ''),
@@ -91,9 +92,9 @@ open('index.html', 'w', encoding='utf-8', newline='\n').write(s)
 
 # ── 가게 홍보 안내 페이지
 def case(c):
-    t, who, d, url, label = c
+    t, who, d, url, label, *thumb = c  # 마지막 칸은 세로 그림(없으면 작업물 그림)
     a = f'<a href="{url}">{label} →</a>' if url else ''
-    return f'<article><img src="../{W[t]["thumb"]}" alt="{e(t)}" loading="lazy"><div><p class="who">{e(who)}</p><h3>{e(t)}</h3><p>{e(d)}</p>{a}</div></article>'
+    return f'<article><img src="../{thumb[0] if thumb else W[t]["thumb"]}" alt="{e(t)}" loading="lazy"><div><p class="who">{e(who)}</p><h3>{e(t)}</h3><p>{e(d)}</p>{a}</div></article>'
 
 
 faq_ld = {'@type': 'FAQPage', '@id': PAGE + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}

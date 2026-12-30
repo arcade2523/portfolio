@@ -35,6 +35,15 @@ nav a{display:flex;align-items:center;min-height:48px;padding:0 18px;border-radi
 figcaption{margin-top:10px;font-size:17px;line-height:1.5;color:var(--soft)}
 figcaption b{display:block;color:var(--ink);font-size:19px}
 
+.week{background:#f1f0ec}
+.day{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 32px;margin-top:28px;padding-top:22px;border-top:2px solid var(--ink)}
+.day h3{margin:0;font-size:21px}
+.day h4{margin:20px 0 4px;font-size:18px;color:var(--red)}
+.day h4:first-child{margin-top:0}
+.day ul{list-style:none}
+.day li{position:relative;padding:6px 0 6px 20px;font-size:17px;line-height:1.55}
+.day li::before{content:"";position:absolute;left:3px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+
 .photos{background:#f1f0ec}
 .pics{display:grid;gap:10px;margin-top:16px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .pics img{width:100%;height:auto;border-radius:8px}
@@ -63,6 +72,7 @@ figcaption b{display:block;color:var(--ink);font-size:19px}
 small{display:block;margin-top:22px;font-size:15px;color:var(--soft)}
 
 @media(max-width:760px){
+ .day{grid-template-columns:minmax(0,1fr);gap:12px}
  .hero{grid-template-columns:minmax(0,1fr)}
  .hero>img{order:-1;height:auto;aspect-ratio:1/.98}
  .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*max(5vw,18px));padding:0 max(5vw,18px) 10px;scroll-padding-inline:max(5vw,18px)}
@@ -77,13 +87,62 @@ small{display:block;margin-top:22px;font-size:15px;color:var(--soft)}
   <div>
     <img class="sign" src="files/sign.png?2" alt="산지물">
     <h1>사장님, 홍보 영상과 사진 확인 부탁드립니다</h1>
-    <p>영상 11편과 사진 17장입니다. 맨 위의 새 영상 3편은 확인해 주신 뒤에 올리겠습니다. 바꾸고 싶은 곳이 있으면 편하게 말씀해 주세요.</p>
-    <nav aria-label="바로 가기"><a href="#video">영상 11편</a><a href="#photo">사진 17장</a><a href="#way">오시는 길</a></nav>
+    <p>영상 11편과 사진 17장입니다. 새 영상 3편은 확인해 주신 뒤에 인스타그램에 올리겠습니다. 이번 주에 한 일도 아래에 정리했습니다. 바꾸고 싶은 곳이 있으면 편하게 말씀해 주세요.</p>
+    <nav aria-label="바로 가기"><a href="#week">이번 주 한 일</a><a href="#video">영상 11편</a><a href="#photo">사진 17장</a><a href="#way">오시는 길</a></nav>
   </div>
   <img src="files/hero2.jpg" alt="위에서 내려다본 묵은지 고등어조림">
 </header>
 
 <main>
+<section class="band week" id="week"><div class="in">
+  <h2>이번 주에 한 일</h2>
+  <p>12월 26일(토)부터 12월 30일(수)까지 한 일을 최근 날짜부터 모두 적었습니다.</p>
+  <section class="day"><h3>12월 30일 수요일</h3><div>
+    <h4>네이버 예약</h4>
+    <ul><li>네이버 예약 검수 통과 확인</li><li>예약이 자동으로 확정되지 않고, 사장님이 보고 확정하시도록 변경</li><li>한 시간에 받는 예약을 5팀에서 10팀으로 변경</li><li>한 번에 예약할 수 있는 인원을 최대 4명에서 20명으로 변경</li><li>예약 마감을 하루 전에서 이용 3시간 전으로 변경</li><li>매일 아침 7시부터 밤 9시까지 예약되는지, 연말연시도 열려 있는지 확인</li><li>예약 알림이 가게 계정으로 가는지 확인 (밤 10시부터 아침 7시 사이 알림은 아침 7시에 모아서 옴)</li><li>예약받기를 켜고 네이버 플레이스에 연결 (예약 버튼이 보이기까지 최대 3시간)</li></ul>
+    <h4>새 홍보 영상 3편 완성</h4>
+    <ul><li>몸국, 고사리육개장, 점심 정식 영상을 여러 차례 고쳐 최종본 완성</li><li>세 편의 배경음악을 새 국악풍 음악으로 교체</li><li>음식이 화면에 크게 보이도록 장면을 다시 고르고 확대</li><li>몸국과 고사리육개장 가격에 도장 효과와 소리 추가</li><li>점심 정식 첫 장면을 상 전체를 훑는 장면으로 바꾸고 흔들림 보정</li><li>점심 정식에 「4인 기준 · 2인 이상 주문 가능」 안내 추가</li><li>몸국 한 상 장면의 흔들림을 바로잡고, 고사리육개장 한 상 장면의 붉은 색감 보정</li><li>세 편 모두 왼쪽 위에 산지물 원형 로고 추가</li><li>이 확인 페이지에 새 영상 3편 올림</li></ul>
+    <h4>홈페이지 sanjimul.com</h4>
+    <ul><li>첫 화면 추천 메뉴에 몸국과 고사리육개장 추가</li><li>점심 정식 상차림 사진과 「4인 기준, 2인 이상 주문」 안내 추가</li><li>새 홍보 영상 3편 추가</li><li>아침식사 페이지에 사진 2장과 영상 2편 추가</li><li>공항에서 버스로 오는 길 영상에 배경음악 추가 (한국어, 영어, 중국어)</li></ul>
+    <h4>준비와 점검</h4>
+    <ul><li>앞으로 만들 영상에 쓸 그림 21종과 사용 안내서 정리</li><li>카카오맵 점검: 마감 시간과 인스타그램 주소가 옛 정보인 것을 확인, 관리자 찾는 방법 조사</li><li>틱톡과 샤오홍슈를 시작할 때 필요한 준비물 조사</li><li>알리페이와 위챗페이 결제에 필요한 준비 조사</li><li>1월 5일 촬영 메뉴를 회코스로 정하고 일정 정리</li></ul>
+  </div></section>
+  <section class="day"><h3>12월 29일 화요일</h3><div>
+    <h4>가게 방문 촬영</h4>
+    <ul><li>점심 정식, 몸국, 고사리육개장 촬영 (영상 34개, 사진 19장)</li><li>촬영본을 모두 옮겨 보관하고 장면별로 분류</li></ul>
+    <h4>사장님과 정한 것</h4>
+    <ul><li>가게 이름을 모든 곳에서 「산지물 제주공항본점」으로 통일하기로 함</li><li>네이버 예약 받는 방식, 주차, 포장, 단체석, 결제 방법 확인</li><li>구글 지도를 사장님 이름으로 관리하기로 함</li></ul>
+    <h4>영상과 홈페이지</h4>
+    <ul><li>몸국의 유래와 재료 자료 조사</li><li>영상 3편의 장면 순서와 제주말 대사 작성</li><li>할머니 목소리 녹음본 제작</li><li>영상 3편의 첫 편집본 제작, 효과음 추가</li><li>먼저 올린 인스타그램 영상 2편의 반응을 살펴보고, 첫 3초를 더 빠르게 만들기로 함</li><li>홈페이지의 고사리육개장 설명 수정</li></ul>
+  </div></section>
+  <section class="day"><h3>12월 28일 월요일</h3><div>
+    <h4>네이버 플레이스</h4>
+    <ul><li>가격 4개를 메뉴판에 맞게 수정: 고등어회 50,000원, 한치물회 15,000원, 수제등심돈가스 12,000원, 옥돔구이 30,000원</li><li>「시가」로만 적혀 있던 메뉴에 가격 범위 추가: 산지물 스페셜, 방어(히라스) 코스, 활어회·삼치회·방어회, 갈치조림</li><li>새 메뉴 4개 등록: 오분자기 뚝배기, 몸국, 고사리육개장, 산지물 정식(점심특선)</li><li>전체 메뉴 41개를 가게 메뉴판과 하나씩 대조</li><li>조림 메뉴 4개의 이름과 설명 정리 (중·대 가격, 공기밥 별도 표시)</li><li>대표 메뉴 3개 추가: 산지물 정식, 묵은지 고등어조림, 오분자기 뚝배기</li><li>홈페이지와 인스타그램 주소 등록</li><li>보류된 네이버 예약 검수를 고쳐서 다시 신청</li></ul>
+    <h4>인스타그램</h4>
+    <ul><li>오분자기 뚝배기 할머니 목소리 영상 게시</li><li>프로필 그림 시안 10개 제작, 사장님이 고르신 아이보리 간판 글씨로 확정</li><li>계정 아이디를 sanjimul_jeju로 변경</li><li>계정 이름을 「산지물식당 | 제주공항 근처 향토음식」으로 변경</li><li>홈페이지의 인스타그램 주소도 새 아이디로 교체</li></ul>
+    <h4>다른 사이트의 틀린 정보</h4>
+    <ul><li>비짓제주(제주 공식 관광 사이트)에 수정 신청: 밤 10시 마감, 전용주차장 2곳, 홈페이지 주소 (검토 대기 중)</li><li>다이닝코드와 메뉴판닷컴의 틀린 영업시간과 가격 확인, 수정 요청 글 작성 (신청은 아직 전)</li></ul>
+    <h4>촬영 준비</h4>
+    <ul><li>12월 29일 촬영 메뉴와 찍을 장면 순서 정리</li></ul>
+  </div></section>
+  <section class="day"><h3>12월 27일 일요일</h3><div>
+    <h4>인스타그램과 스레드</h4>
+    <ul><li>계정 문자 인증 완료</li><li>첫 영상으로 고등어조림 20대 목소리 영상을 두 곳에 게시</li><li>게시용 영상 11편과 게시 안내 문서 정리</li></ul>
+    <h4>홈페이지 sanjimul.com</h4>
+    <ul><li>아침식사 페이지 새로 공개</li><li>단체 손님 페이지 새로 공개</li><li>AI 검색이 가게 정보를 정확히 읽도록 안내 정보 보강</li></ul>
+    <h4>네이버 플레이스와 일정</h4>
+    <ul><li>손님 리뷰에 답글 작성</li><li>등록된 메뉴를 메뉴판과 비교해 틀린 가격과 빠진 메뉴 찾기</li><li>소개 글 초안 작성</li><li>정기 촬영을 매주 화요일 오후 2시로 정함</li></ul>
+  </div></section>
+  <section class="day"><h3>12월 26일 토요일</h3><div>
+    <h4>홈페이지 sanjimul.com</h4>
+    <ul><li>가게 전용 주소를 연결하고 홈페이지 공개</li><li>한국어, 영어, 중국어, 일본어로 전체 메뉴와 가격 안내</li><li>블루리본 13회 수록, 전용주차장 2곳, 2~3층 단체석, 영업시간 안내</li><li>구글과 네이버 검색에 등록, AI 검색용 가게 정보 추가</li></ul>
+    <h4>영상</h4>
+    <ul><li>블루리본 13회 수록 소개 영상 제작</li><li>1주차장과 2주차장 길 안내 영상 2편을 만들어 홈페이지에 공개</li><li>영상에 나온 차 번호판과 다른 분 전화번호 가림</li></ul>
+    <h4>표기 수정</h4>
+    <ul><li>오분자기의 외국어 표기를 「자연산 전복」으로 바꿔 홈페이지, 메뉴 안내, 중국어 영상에 반영</li></ul>
+  </div></section>
+</div></section>
+
 <section class="band" id="video"><div class="in">
   <h2>홍보 영상 11편</h2>
   <p>이번에 새로 만든 할머니 목소리 영상 3편이 맨 위에 있습니다. 누르면 소리와 함께 재생되고, 휴대폰에서는 옆으로 밀면 다음 영상이 나옵니다. 음식 장면은 모두 가게에서 찍은 실제 영상과 사진이고, 목소리는 AI 음성입니다.</p>
